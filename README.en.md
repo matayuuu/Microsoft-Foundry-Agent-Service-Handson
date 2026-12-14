@@ -25,6 +25,8 @@ Explore retrieval, tools, evaluation, optimization, and Hosted Agents.
    data preparation and validation to succeed.
 2. **Labs 2–6**: Build the agent in Microsoft Foundry Portal.
    Download the shared Skill ZIPs and OpenAPI for Lab 4 directly from GitHub.
+   The main path uses a prompt agent without the Microsoft Copilot harness because the Lab 6
+   Agent Optimizer does not support that runtime.
 3. **Labs 7–8**: Use [GitHub Codespaces](docs/participant/environments/codespaces.md),
    sign in to Azure in the container, and enter your subscription ID and RG name in the setup notebook.
    The [local Dev Container](docs/participant/environments/local-dev-container.md) uses the same steps.

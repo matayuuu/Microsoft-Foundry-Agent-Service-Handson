@@ -20,8 +20,15 @@ Microsoft と Azure の製品名・ロゴの商標は Microsoft に帰属しま�
 | 教材の画像 | 撮影した画面 | 変更 |
 |---|---|---|
 | `lab01-template-succeeded.png` | Azure Portal のデプロイ Overview：Your deployment is complete | 切り抜き、デプロイ・サブスクリプション・RG・時刻・相関情報のマスク、完了表示の強調 |
+| `lab03-knowledge-home.png`、`lab03-knowledge-base.png`、`lab03-knowledge-source.png`、`lab03-save-knowledge-base.png` | 新 Microsoft Foundry：Knowledge の作成入口、保存済みの取得品質とインデックス、2 ソースの状態 | 範囲を切り抜き、作成ボタン、設定値、状態を赤枠で強調 |
+| `lab03-remove-direct-search.png` | 新 Microsoft Foundry：Playground で以前の Agent バージョンを選択し、Azure AI Search のアクションを表示 | メニューを切り抜き、「削除」を強調。撮影中に削除は実行していない |
+| `lab04-toolboxes-tab.png`、`lab04-openapi-form.png`、`lab04-toolbox-included.png` | 新 Microsoft Foundry：Toolbox 作成入口、保存済みの Anonymous OpenAPI 接続、含まれる項目と Tool Search | 範囲を切り抜き、設定を赤枠で強調。OpenAPI スキーマの環境固有の URL は掲載範囲外 |
+| `lab04-connect-toolbox.png`、`lab04-skill-environment.png`、`lab04-batch-approval-setting.png` | 新 Microsoft Foundry：未送信の MCP 接続画面、保存済み Skill 設定、承認後に選ぶ Active バージョン | ダイアログや選択欄を切り抜いて強調。MCP の名前・endpoint は未入力、バージョンの時刻はマスク |
 
-過去のデプロイで実際に撮影した画像で、Portal の完了表示を説明するために使います。
+Lab 3・4 は 2026 年 12 月 14 日の日本語版 New Foundry を、日常利用と分けた Playwright セッションで撮影しました。
+撮影のためにリソースを追加、設定を保存、または評価を再実行していません。
+
+Lab 1 の画像は、過去のデプロイで実際に撮影したもので、Portal の完了表示を説明するために使います。
 現在の GitHub / Codespaces リビジョンをデプロイ・検証した証拠ではありません。
 
 ## 構成図

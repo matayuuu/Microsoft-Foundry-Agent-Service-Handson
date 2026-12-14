@@ -47,24 +47,26 @@ CodespacesとローカルDev Containerの結果は分け、片方の成功を他
 
 ### Labs 2–6
 
-同じ Prompt Agent を拡張します。Lab 4 は GitHub の共通 Skill ZIP を PC からアップロードし、
+Microsoft Copilot ハーネスを使わない同じ Prompt Agent を拡張します。Portal の Agent Optimizer は
+ハーネスを使う Prompt Agent に対応していません。Lab 4 は GitHub の共通 Skill ZIP を PC からアップロードし、
 共通 OpenAPI の `servers[0].url` だけを本人の `travelApiBaseUrl` に変更します。
 
 | Lab | 必須の実行と確認 |
 |---|---|
-| [Lab 2](../labs/02-prompt-agent.md) | Prompt AgentからSearchを呼び、回答と引用を確認します。 |
-| [Lab 3](../labs/03-rag-foundry-iq.md) | Foundry IQを接続し、検索結果と回答の根拠を確認します。 |
-| [Lab 4](../labs/04-tools-toolbox.md) | OpenAPIとSkillsを登録・公開し、Tool Searchから実際のtool呼び出しまでTraceで確認します。 |
-| [Lab 5](../labs/05-evaluation.md) | 評価ジョブで7件を実行し、評価器ごとの結果・reason・Errorと、toolを使う行のTraceを確認します。 |
-| [Lab 6](../labs/06-optimization.md) | 最適化ジョブを候補数1で実行し、完了後にbaselineとのスコア・変更内容・rubricの詳細を比較します。 |
+| [Lab 2](../labs/02-prompt-agent.md) | Prompt AgentからSearchを呼び、回答と引用を確認します。Search typeと取得件数を画面で指定できない場合は、その条件を比較結果に残します。 |
+| [Lab 3](../labs/03-rag-foundry-iq.md) | Foundry IQを接続し、検索結果と回答の根拠を確認します。引用リンクが表示されない場合は、表示上の問題としてTraceの取得文書とは分けて記録します。 |
+| [Lab 4](../labs/04-tools-toolbox.md) | 資格情報なしのOpenAPI接続を作り、toolとSkillsを登録・公開します。自動承認が保存されたActiveバージョンを選び直し、新しいチャットのTraceでTool Searchから実際のtool呼び出しまで確認します。 |
+| [Lab 5](../labs/05-evaluation.md) | Lab 4で確認したActiveバージョンを評価ジョブに指定し、7件を実行します。評価器ごとの結果・reason・Errorと、toolを使う行のTraceを確認します。 |
+| [Lab 6](../labs/06-optimization.md) | Lab 5 のバージョンを baseline とし、Lab 6 専用の 4 問で最適化ジョブを実行します。評価グループを開き、候補と同じ版の `minibatch` も含めて、両方で同じ 4 問が採点されたことを確認します。指示の差分・採点理由・代表ケースの Trace を比べます。 |
 
 評価データやrubricの登録確認だけでLab 5・6を完了としません。評価結果の **Partial** は、
 採点できない行と原因を記録します。保護機能による遮断や回答のFailと、
 未解消の実行エラーを区別し、後者が残る場合は未完了です。
 実行中の処理は再送せず、状態と進捗を確認します。
 
-Lab 6は、採用できる改善がなくても比較まで実施できれば完了です。改善案を採用する場合だけ
-**Promote candidate** を実行し、接続・安全上の制約とLab 3・4の動作を再確認します。
+同じ 4 問を両方で採点し、結果の差を説明できれば Lab 6 は完了です。点数上昇や候補の配信は
+受入条件にしません。採点がそろわなければ [Lab 6 のトラブルシューティング](../docs/participant/troubleshooting.md#lab-6-の最適化)
+を参照します。候補生成に使った質問での結果なので、初見の質問での改善は主張しません。
 
 ### Labs 7–8
 

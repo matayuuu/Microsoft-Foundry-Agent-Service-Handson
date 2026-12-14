@@ -14,7 +14,7 @@
 | 初期化 | Deployment Scripts が Search のデータ、評価データ・評価基準を準備して検証します。 |
 | 成功判定 | デプロイ全体が成功し、`workshopContext.setup_status = complete` になったことを確認します。 |
 | 共通教材 | GitHub の `assets/skills/*.zip` と `assets/openapi/travel-ops.openapi.json`。`servers[0].url` だけを `travelApiBaseUrl` に変更します。 |
-| Portal の演習 | Labs 2〜6 を Foundry Portal で実施します。 |
+| Portal の演習 | Labs 2〜6 を Foundry Portal で実施します。Lab 6 の Agent Optimizer に進むため、本編の Prompt Agent は Microsoft Copilot ハーネスを使いません。 |
 
 ## Notebook と認証
 

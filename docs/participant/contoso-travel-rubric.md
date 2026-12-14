@@ -39,9 +39,10 @@ Lab 5 の mapping では、この rubric は `ground_truth` や `expected_behavi
 固定した4つの評価軸に対して質問と回答を評価します。Tool Search の内側で実行された operation が
 `sample.output_items` に現れない場合は、Conversation / Trace で実際の Tool と引数・出力を確認します。
 
-Lab 6 の Agent Optimizer wizard は列の mapping を変更できないため、Optimizer用datasetでは
-標準列 `ground_truth` を全行に設定します。これは参照回答として使える自然な回答であり、
-採点者向けの `expected_behavior` とは分けて管理します。
+Lab 6 の Agent Optimizer wizard は列の mapping を変更できないため、
+[`lab06-optimizer-training.jsonl`](../../data/eval/lab06-optimizer-training.jsonl) では
+参照回答を標準列 `ground_truth` に入れています。この 4 問は候補生成と前後比較に共通で使います。
+候補と baseline に同じ質問が渡っていることを確かめてから、結果を比べます。
 
 ## 登録方法
 
@@ -51,11 +52,13 @@ Lab 1 のカスタムテンプレートに含まれる Deployment Script が
 `--prepare-only` で呼び出し、次の処理を行います。
 
 1. Lab 5 用の `contoso-travel-eval-live-subset` をアップロード、または既存版を再利用する
-2. Lab 6 用の `contoso-travel-optimizer-live-subset` をアップロード、または既存版を再利用する
+2. 旧来の総合比較用 `contoso-travel-optimizer-live-subset` をアップロード、または既存版を再利用する
 3. `Contoso Travel Rubric` を作成、または定義が一致する既存版を再利用する
 4. 2つの dataset と evaluator の名前・version を bootstrap に返す
 
 `--prepare-only` では Evaluation run 自体は実行しません。Lab 5 で参加者が Portal から実行します。
+Lab 6 専用の 4 問は [Lab 6](../../labs/06-optimization.md) の手順で登録し、
+既存の dataset や rubric を上書きしません。
 
 ## 実装
 

@@ -226,6 +226,18 @@
         "path": "eval/optimizer_live_subset.jsonl",
         "sha256": "cb41354efb4523a5c89907a141116a46938f598ee65c4b155394a878f186259c",
         "size_bytes": 9491
+      },
+      {
+        "name": "lab06_optimizer_training_jsonl",
+        "path": "eval/lab06-optimizer-training.jsonl",
+        "sha256": "ff9ed016f243e5a20f6b21671faa63c4f608bf847321d70888fc3894a5d86e86",
+        "size_bytes": 2115
+      },
+      {
+        "name": "lab06_optimizer_check_jsonl",
+        "path": "eval/lab06-optimizer-check.jsonl",
+        "sha256": "187758d1eea6230b3d5f961f58b5afc7f10754db55944533ba41dcb2604fbdc4",
+        "size_bytes": 1773
       }
     ]
   }

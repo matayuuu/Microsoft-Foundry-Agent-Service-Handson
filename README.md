@@ -23,6 +23,8 @@
 2. **Labs 2〜6**：Microsoft Foundry Portal でエージェントを作り、
    Foundry IQ や Toolbox を追加して機能を強化します。さらに、評価と最適化を通じて、
    エージェントの精度を継続的に改善するサイクルを学びます。
+   Lab 6 の Agent Optimizer は Microsoft Copilot ハーネスに未対応のため、
+   本編の Prompt Agent ではハーネスを使いません。
 3. **Labs 7〜8**：[GitHub Codespaces](docs/participant/environments/codespaces.md) または
    [ローカルの Dev Container](docs/participant/environments/local-dev-container.md) で、Agent Framework を使ってエージェントをコードから作ります。
    Lab 7ではPlain AgentとHarness AgentをDev Container内で実行し、動作を比較します。

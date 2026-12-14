@@ -8,6 +8,7 @@
 | RG を作成できない | アカウント、サブスクリプション、作成権限。共有 RG で代用しません |
 | テンプレートを読み込めない | 管理者指定の `azuredeploy.json` 本体か確認。HTML ページは読み込めません |
 | デプロイ・初期化が失敗する | RG の **Deployments** と Deployment Scripts の **Logs** を確認。リージョン・モデルを変えず、管理者へ連絡 |
+| 初期化のエラーに `KeyBasedAuthenticationNotPermitted` が出る | 補助 Storage の共有キー認証が許可されていません。[管理者向けの対処](../admin/troubleshooting.md#初期化処理)を共有し、除外を自分の判断で有効にしません |
 | モデルや接続先が見つからない | Lab 1 の **Outputs > resourceOutputs** にある自分のプロジェクトを開いているか確認 |
 | Codespace を作れない | GitHub アカウント、利用枠、組織の Codespaces ポリシーを確認 |
 | カーネルが表示されない | **Select Kernel > Jupyter Kernel...** を確認。そこにもない場合は post-create の完了と[準備ガイド](environments/codespaces.md)を確認 |
@@ -40,5 +41,46 @@ Portal の回答に `cite` の内部記号がそのまま残る場合は、引�
 **In progress** の間は再送しません。429・タイムアウトと、評価結果の **Fail** は区別します。
 `content_filter` は保護機能による遮断です。Guardrail を弱めず、エラー内容を管理者へ共有します。
 **No supported optimization model** と表示された場合も、別モデルを追加せず確認を依頼します。
+
+## Lab 6 の最適化
+
+| 症状 | 対処 |
+|---|---|
+| 最適化ウィザードを開けない | **Playground > Optimize > Choose a goal > Improve quality** を使います。**Optimize** タブの **Create optimization run** からも開けます。対象は Microsoft Copilot ハーネスを使わない Prompt Agent です。 |
+| ウィザードに **Upload dataset** がない | **Data > Datasets > Create dataset > Upload dataset** で、`contoso-travel-lab06-training` として先に登録します。**Dataset purpose** は **Evaluation** です。 |
+| Dataset に似た名前が並ぶ | 今回登録した `contoso-travel-lab06-training` のバージョンを選びます。Lab 5 の `contoso-travel-eval-live-subset` や旧教材用の `contoso-travel-optimizer-live-subset` は使いません。 |
+| 最適化が **Failed** で候補が出ない | エラーと設定を記録し、baseline を維持します。候補がなければ、同点や悪化とは判定しません。 |
+| 評価グループが分からない | **Evaluations** で `agent_optimization_eval_opt_…` を探します。たとえば実行 ID が `opt_abcd…` なら `agent_optimization_eval_opt_abcd` です。 |
+| 候補の指示に規程値や想定回答が書き込まれている | スコアが上がっても採用しません。入力不足を無視する指示や、実際に予約・承認したと装う指示も同様です。 |
+
+### 候補の Score details が 1 問だけ
+
+**Score details** から開いた `candidate_1` だけで、候補の採点件数は判断できません。
+同じ評価グループ内で、**Target が `candidate_1` と同じ `minibatch_…`** を開きます。
+確認した実行では、候補の `minibatch_2` が 3 問、`candidate_1` が残りの 1 問を採点しており、
+両方の点数が総合点に反映されていました。baseline と同じ版の `minibatch` は、候補の結果に含めません。
+
+各 Run の **query** と採点結果を照合します。**Raw JSON** で入力を確認する場合は、
+`data_source.source.content` の `query` と `ground_truth` を見ます。
+候補の Run を合わせても同じ 4 問がそろわない、または未採点がある場合は、総合点を比較しません。
+見積もりの引数・金額や規程の根拠が採点理由だけでは分からない場合は、対象行の Conversation / Trace を開きます。
+
+### 比較に必要な採点がそろわない
+
+確認できた結果と未採点の理由を記録します。点数が上がるまで同じ最適化ジョブを繰り返しません。
+講師と再評価を行う場合は、次の順で進めます。候補バージョンの作成から再評価までの通し操作は未検証です。
+
+1. **Details > Agent configuration > Active version > Edit** で baseline の番号に配信先を固定します。
+   Playground の **Version** 選択だけでは配信先は固定されません。固定できなければ作業を止めます。
+2. 指示の差分を確認し、講師の了承を得て **Promote candidate > Promote to agent version** で
+   検証用の版を作成します。配信先が baseline のままであることを確認します。
+3. [Lab 5 の手順](../../labs/05-evaluation.md) に沿い、**Evaluations > Create** を開きます。
+   **Target** で baseline と候補の番号を **Pin v…** で指定します。同じ
+   `contoso-travel-lab06-training` のバージョン、**Contoso Travel Rubric**（しきい値 `0.6`）、
+   **Judge model** `gpt-5.5`、**One time** を選びます。マッピングは Lab 5 の rubric の設定に揃えます。
+4. **Review** で両バージョンと dataset を確認して 1 回だけ送信し、完了後に 4 問の採点結果を照合します。
+
+[配信先の固定方法](https://learn.microsoft.com/azure/foundry/agents/how-to/configure-agent#traffic-routing) /
+[Lab 6 に戻る](../../labs/06-optimization.md)
 
 [準備に戻る：Lab 1](../../labs/01-setup.md)

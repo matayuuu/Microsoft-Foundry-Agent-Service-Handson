@@ -18,6 +18,12 @@
 4. 全体が **Succeeded** になり、`workshopContext.setup_status = complete` と
    `source_revision` が一致することを確認します。
 
+`DeploymentScriptOperationFailed` の詳細が `403 KeyBasedAuthenticationNotPermitted` の場合は、
+初期化用 Deployment Script が補助 Storage の共有キーで認証できていません。
+Search や Foundry の RBAC とは別の問題です。補助 Storage に適用された設定と組織ポリシーを確認し、
+管理者が除外を承認している場合に限り、[初期化用ポリシー除外の適用条件](prerequisites.md#初期化用のポリシー除外を承認した場合)
+に従います。承認を確認できなければ除外を有効にせず、初期化を中断します。
+
 失敗時に自動 rollback されるとは限りません。以前の成功を今回の成功とみなさず、
 部分リソースも確認します。ログの保持・再試行・一時実行基盤の詳細は
 [infra/README.md](../../infra/README.md) を参照してください。

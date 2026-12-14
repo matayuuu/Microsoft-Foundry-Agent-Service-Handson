@@ -14,12 +14,13 @@ Agent に `gpt-5.6-luna`、設定可能な LLM judge（採点役）に `gpt-5.5`
 > Agent invocation と LLM evaluator には料金が発生します。
 > この Lab では 7 件の合成データに限定します。
 
-Lab 4 の MCP 自動承認設定まで保存した Agent を使います。
+Lab 4 の MCP 自動承認設定まで保存した、本編の `contoso-travel-assistant` を使います。
 
 ## 1. Evaluation を作成する
 
 1. 対象 project の左 navigation で **Build > Evaluations** を開きます。
-2. **Create** を選択します。
+2. **Create** を選択します。一覧が見つからない場合は、対象 Agent の **Evaluation** タブを
+   開いて **Create** を選択できます。
 
 3. **Target** は **Agent** にし、右側で `contoso-travel-assistant` の行を選択します。
    Hosted Agent や Model を選ばないでください。
@@ -31,7 +32,8 @@ Lab 4 の MCP 自動承認設定まで保存した Agent を使います。
 5. 対象 Agent と version を確認して **Next** を押します。
 
 6. **Scope** は **Individual turns** にして **Next** を押します。
-7. **Frequency** は **One time** にして **Next** を押します。定期実行は作りません。
+   この直後に **Frequency** が表示された場合は **One time** を選びます。
+   表示されない場合は **Criteria** の次に選択します。定期実行は作りません。
 
 ## 2. 合成 dataset を選択する
 
@@ -47,6 +49,10 @@ Lab 4 の MCP 自動承認設定まで保存した Agent を使います。
 
 **Field mapping** では、dataset の列を表す `item.*` と、Evaluation 実行時に Agent から
 取得する `sample.*` を evaluator の標準フィールドへ割り当てます。
+
+独立した **Field mapping** の画面が表示されず **Configure agents** に進んだ場合は、
+次の手順へ進みます。その画面では **Criteria** で共通の **Judge model** を選び、
+手順 6 の各 evaluator の **Advanced settings** でマッピングを確認します。
 
 1. Lab 1 のデプロイの **Outputs > resourceOutputs** で
    `evaluation_model_deployment_name.value` が `gpt-5.5` であることを確認します。
@@ -80,9 +86,13 @@ Lab 4 の MCP 自動承認設定まで保存した Agent を使います。
 1. 初期選択の評価器から **TaskAdherence** と **TaskCompletion** だけを残します。
    不要なチップの **×** で外せます。**Quality** と **Safety** の評価器は、
    それぞれの **Remove all** でまとめて外して構いません。
+   カタログのチェックボックスで選ぶ画面では、**Output quality** などの初期選択を外し、
+   個別の **Task adherence（タスク遵守）** と **Task completion（タスク完了）** を選びます。
 2. Lab 1 で登録した、このハンズオン専用の custom evaluator
    **[Contoso Travel Rubric](../docs/participant/contoso-travel-rubric.md)** を追加します。
+   カタログに表示されない場合は **Custom > Rubric** で絞ります。
 3. 最終的に、次の **3 つ**が選択されていることを確認します。
+   **Review selected (3)** が表示される画面では、そこから選択内容を確認できます。
 
 | Evaluator | 確認すること |
 |---|---|
@@ -92,11 +102,13 @@ Lab 4 の MCP 自動承認設定まで保存した Agent を使います。
 
 ToolSelection / ToolInputAccuracy / ToolCallAccuracy は追加しません。
 ここで評価器を外しても、Agent の Guardrail は変更されません。
+この画面に **Judge model** がある場合は、**Deployments > gpt-5.5** を選んでから
+各 evaluator のマッピングを確認します。
 
 ## 6. 評価器ごとの入力を設定する
 
-手順 3 の Field mapping は共通の初期値です。ここでは各 evaluator のチップを開き、
-次の値を設定して、それぞれ **Update** を押します。
+各 evaluator のチップ、またはカタログの **Configure** を開きます。マッピングが見えなければ
+**Advanced settings** を展開します。次の値を設定し、それぞれ **Update** を押します。
 
 | Evaluator | Judge model | Query | Response |
 |---|---|---|---|
@@ -113,6 +125,7 @@ tool call を評価器へ渡します。
 ![TaskAdherence の Response は output_items にする](../docs/images/lab05-task-adherence-mapping.png)
 
 3 つの evaluator をすべて **Update** したら、**Next** を選択します。
+ここで **Frequency** が表示された場合は **One time** を選び、**Review** に進みます。
 
 ## 7. Evaluation を実行する
 
@@ -132,6 +145,7 @@ tool call を評価器へ渡します。
 **Detailed metrics result** を確認します。
 
 **Overall metric results** は評価器ごとの集計、**Detailed metrics result** は質問ごとの結果です。
+**Completed** なのに詳細が空の場合は、実行詳細ページを更新します。同じ評価は再送しません。
 詳細の表は横にスクロールして、質問・回答・score・reason・右端の **Error** を見比べます。
 Conversation ID が表示される行は、そのリンクから会話や tool 呼び出しをたどれます。
 
@@ -159,7 +173,9 @@ Tool が必要な row では Conversation / Trace を開き、`tool_search` / `c
 - Tool が必要な row で、選ばれた tool と実 operation の引数・出力を確認できる
 - Fail の row で evaluator の reason を確認できる
 
-次の Lab では同じ dataset と、登録済みの **Contoso Travel Rubric** を使います。
+この Lab の 7 問では、規程の引用、見積もり、情報不足への対応など、Agent の振る舞いを広く確認しました。
+次の Lab では、この評価に使った Agent のバージョンと **Contoso Travel Rubric** を引き継ぎ、
+「見積もりと規程照会を一度に返せるか」を専用の 4 問で比較します。7 問の総合点は比較に使いません。
 
 詳細は
 [Run evaluations from the Microsoft Foundry portal](https://learn.microsoft.com/azure/foundry/how-to/evaluate-generative-ai-app)

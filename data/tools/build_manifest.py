@@ -154,6 +154,11 @@ def build_manifest() -> dict[str, Any]:
             ("eval_master_jsonl", DATA_DIR / "eval" / "master.jsonl"),
             ("eval_live_subset_jsonl", DATA_DIR / "eval" / "live_subset.jsonl"),
             ("optimizer_live_subset_jsonl", DATA_DIR / "eval" / "optimizer_live_subset.jsonl"),
+            (
+                "lab06_optimizer_training_jsonl",
+                DATA_DIR / "eval" / "lab06-optimizer-training.jsonl",
+            ),
+            ("lab06_optimizer_check_jsonl", DATA_DIR / "eval" / "lab06-optimizer-check.jsonl"),
         ],
     )
 
@@ -178,6 +183,7 @@ def main() -> None:
     out_path.write_text(
         json.dumps(manifest, ensure_ascii=False, indent=2, sort_keys=False) + "\n",
         encoding="utf-8",
+        newline="\n",
     )
     print(f"wrote {out_path} ({len(manifest['documents'])} documents)")
 

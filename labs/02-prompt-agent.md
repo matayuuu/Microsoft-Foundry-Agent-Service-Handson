@@ -49,7 +49,16 @@ Lab 1 のデプロイの **Outputs > resourceOutputs** で、
 
 4. **Build an agent** を選択します。**Code an agent** は、この Lab では使いません。
 5. **Agent name** の自動入力された名前を `contoso-travel-assistant` に置き換えます。
-6. **Create and open playground** を選択します。
+6. **Use the Microsoft Copilot harness** が表示された場合は、チェックを外します。
+7. **Create and open playground** を選択します。新しい作成画面で **Create** と表示される場合は、
+   そちらを選択します。
+
+プロジェクトのホームに **Build an agent > Create an agent** がある場合は、そこからも
+作成画面を開けます。ハーネスの有無は作成時に決まり、バージョンを追加しても切り替えられません。
+Lab 6 の Agent Optimizer はハーネスなしの Prompt Agent が対象です。
+
+- 参考 : [Microsoft Copilot ハーネスを使う Prompt Agent の作成](https://learn.microsoft.com/azure/foundry/agents/how-to/use-tools-skills-copilot-harness#create-an-agent)
+- 参考 : [Prompt Agent の最適化の前提条件](https://learn.microsoft.com/azure/foundry/agents/quickstarts/quickstart-optimize-prompt-agent)
 
 ## 2. 作成済みのモデルを選択する
 
@@ -62,6 +71,11 @@ Lab 1 のデプロイの **Outputs > resourceOutputs** で、
 
 新規 Agent に **Web search** が追加されている場合があります。
 このハンズオンでは用意した規程と API だけを使うため、質問を送る前に外します。
+
+Web search が Agent 名付きの Toolbox の中にあり、**Remove** を選べない場合は、
+その Toolbox の **Actions > Opt out** で、ツールを Agent に直接接続する表示へ切り替えます。
+確認画面にツールが残ることが示されたら **Opt out** を選びます。Toolbox 自体は削除しません。
+この操作の対象は新規 Agent に既定で付く Toolbox です。Lab 4 では別に作る共有 Toolbox に接続します。
 
 1. **Tools** の **Web search** 行の右端にある **Actions for Web search** を開きます。
 2. **Remove** を選択します。
@@ -115,8 +129,10 @@ Search SKU を変更したり、直接検索の手順を別経路に置き換え
 
 5. Agent に戻ったら **Select a search index** が `contoso-travel-policy` であることを
   確認します。
-6. Azure AI Search の **Actions > Parameters** で **Search type = Semantic**、
-  **Retrieved documents = 5** にします。設定欄を閉じ、**Save** でまとめて保存します。
+6. Azure AI Search の **Actions > Parameters** が表示される場合は、
+   **Search type = Semantic**、**Retrieved documents = 5** にします。
+   **Edit** でインデックスと説明だけが表示される場合は、検索条件を変更せず、
+   結果を比較するときに検索条件を指定できなかったことを記録します。**Save** で保存します。
 
 ![接続した index を確認して保存する](../docs/images/lab03-search-attached.png)
 

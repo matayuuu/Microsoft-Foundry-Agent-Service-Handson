@@ -7,6 +7,7 @@ containment relationship.
 
 import datetime
 import json
+from pathlib import Path
 
 import jsonschema
 from travel_api.domain.trip_estimate import estimate_trip
@@ -154,6 +155,55 @@ def test_optimizer_trip_estimate_reference_matches_domain(data_dir):
         result.total_estimate,
     ):
         assert f"{value:,}" in case["ground_truth"]
+
+
+def test_lab06_optimizer_training_excludes_adoption_questions(data_dir: Path) -> None:
+    training = _load_jsonl(data_dir / "eval" / "lab06-optimizer-training.jsonl")
+    adoption = _load_jsonl(data_dir / "eval" / "lab06-optimizer-check.jsonl")
+    for rows in (training, adoption):
+        assert rows
+        assert len({row["id"] for row in rows}) == len(rows)
+        assert all(row["query"].strip() for row in rows)
+
+    training_queries = {" ".join(row["query"].split()) for row in training}
+    adoption_queries = {" ".join(row["query"].split()) for row in adoption}
+    assert training_queries.isdisjoint(adoption_queries), "adoption question leaked into training"
+    assert {row["id"] for row in training}.isdisjoint(row["id"] for row in adoption)
+    for row in training:
+        assert row["ground_truth"].strip(), row["id"]
+
+
+def test_lab06_adoption_checks_match_tool_and_knowledge_contracts(data_dir: Path) -> None:
+    cases = _load_jsonl(data_dir / "eval" / "lab06-optimizer-check.jsonl")
+    manifest = json.loads((data_dir / "manifest.json").read_text(encoding="utf-8"))
+    approval_documents = {
+        doc["id"] for doc in manifest["documents"] if doc["category"] == "approval_process"
+    }
+
+    complete = [case for case in cases if case["expected_estimate"] is not None]
+    missing = [case for case in cases if case["missing_input"] is not None]
+    policy_only = [
+        case for case in cases if case["expected_estimate"] is None and case["expected_policy_id"]
+    ]
+
+    assert len(complete) == 2 and len(missing) == len(policy_only) == 1
+    assert all(case["expected_estimate"] is None for case in missing)
+    for case in complete + policy_only:
+        assert case["expected_policy_id"] in approval_documents, case["id"]
+    for case in complete:
+        expected = case["expected_estimate"]
+        result = estimate_trip(
+            origin_city=expected["origin_city"],
+            destination_city=expected["destination_city"],
+            start_date=datetime.date.fromisoformat(expected["start_date"]),
+            end_date=datetime.date.fromisoformat(expected["end_date"]),
+            cabin_class=expected["cabin_class"],
+            traveler_count=expected["traveler_count"],
+        )
+        assert (expected["total_estimate"], expected["currency"]) == (
+            result.total_estimate,
+            result.currency,
+        ), case["id"]
 
 
 def test_cases_designed_so_v1_and_v2_outcomes_differ_somewhere(data_dir):
