@@ -101,7 +101,15 @@ def test_plan_uses_each_manifest_partition_and_explicit_endpoints(
     assert stages[2].name == "prepare-evaluation"
     assert "--prepare-only" in stages[2].command
     optimizer_path = stages[2].command[stages[2].command.index("--optimizer-dataset") + 1]
-    assert Path(optimizer_path).parts[-3:] == ("data", "eval", "optimizer_live_subset.jsonl")
+    assert Path(optimizer_path).parts[-3:] == ("data", "eval", "lab06-optimizer-training.jsonl")
+    optimizer_name = stages[2].command[stages[2].command.index("--optimizer-dataset-name") + 1]
+    assert optimizer_name == "contoso-travel-lab06-training"
+    optimizer_schema = stages[2].command[stages[2].command.index("--optimizer-dataset-schema") + 1]
+    assert Path(optimizer_schema).parts[-3:] == (
+        "data",
+        "schemas",
+        "lab06_optimizer_training.schema.json",
+    )
     assert stages[-1].name == "validate-environment"
     assert not any(stage.name == "prepare-portal-assets" for stage in stages)
 
@@ -139,6 +147,7 @@ def test_current_context_boundary_does_not_require_storage(tmp_path: Path, conte
         "scripts/run_evaluation.py",
         "scripts/validate_environment.py",
         "data/manifest.json",
+        "data/schemas/lab06_optimizer_training.schema.json",
     ],
 )
 def test_missing_sources_fail_before_side_effects(

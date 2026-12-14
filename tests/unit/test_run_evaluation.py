@@ -606,6 +606,77 @@ def fake_evaluation_client(monkeypatch: pytest.MonkeyPatch) -> MagicMock:
     return client
 
 
+def test_prepare_only_registers_the_separate_lab06_questions_without_an_eval_run(
+    fake_evaluation_client: MagicMock, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    data = run_evaluation.REPO_ROOT / "data"
+    training = data / "eval" / "lab06-optimizer-training.jsonl"
+    registered = MagicMock(
+        side_effect=lambda client, *, name, version, file_path: SimpleNamespace(
+            name=name, version=version
+        )
+    )
+    monkeypatch.setattr(run_evaluation, "ensure_dataset", registered)
+
+    assert (
+        run_evaluation.main(
+            [
+                "--project-endpoint",
+                "https://example.services.ai.azure.com/api/projects/workshop",
+                "--prepare-only",
+                "--optimizer-dataset",
+                str(training),
+                "--optimizer-dataset-name",
+                "contoso-travel-lab06-training",
+                "--optimizer-dataset-schema",
+                str(data / "schemas" / "lab06_optimizer_training.schema.json"),
+            ]
+        )
+        == 0
+    )
+
+    assert [call.kwargs["name"] for call in registered.call_args_list] == [
+        "contoso-travel-eval-live-subset",
+        "contoso-travel-lab06-training",
+    ]
+    assert registered.call_args.kwargs["file_path"] == training
+    fake_evaluation_client.get_openai_client.assert_not_called()
+
+
+def test_prepare_only_rejects_lab06_rows_without_a_reference_answer_before_auth(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    training = tmp_path / "training.jsonl"
+    schema = run_evaluation.REPO_ROOT / "data" / "schemas" / "lab06_optimizer_training.schema.json"
+    training.write_text(
+        json.dumps({"id": "lab06-train-01", "query": "Estimate a trip", "ground_truth": " "}),
+        encoding="utf-8",
+    )
+    monkeypatch.setattr(
+        run_evaluation, "build_credential", lambda kind: pytest.fail("validated after auth")
+    )
+
+    assert (
+        run_evaluation.main(
+            [
+                "--project-endpoint",
+                "https://example.services.ai.azure.com/api/projects/workshop",
+                "--prepare-only",
+                "--optimizer-dataset",
+                str(training),
+                "--optimizer-dataset-name",
+                "contoso-travel-lab06-training",
+                "--optimizer-dataset-schema",
+                str(schema),
+            ]
+        )
+        == 2
+    )
+    error = capsys.readouterr().err
+    assert "training.jsonl:1" in error
+    assert "lab06_optimizer_training.schema.json" in error
+
+
 @pytest.mark.parametrize("context_judge", ["gpt-5.5", "custom-context-judge"])
 @pytest.mark.parametrize("explicit_judge", [None, "explicit-judge"])
 @pytest.mark.parametrize("explicit_endpoint", [False, True])

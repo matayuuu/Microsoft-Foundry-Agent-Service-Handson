@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:contoso:travel-workshop:lab06-optimizer-training",
+  "title": "Lab 6 optimization training case",
+  "description": "One line of the training dataset used for both the baseline and candidate in Lab 6.",
+  "type": "object",
+  "required": ["id", "query", "ground_truth"],
+  "additionalProperties": false,
+  "properties": {
+    "id": { "type": "string", "pattern": "\\S" },
+    "query": { "type": "string", "pattern": "\\S" },
+    "ground_truth": { "type": "string", "pattern": "\\S" }
+  }
+}

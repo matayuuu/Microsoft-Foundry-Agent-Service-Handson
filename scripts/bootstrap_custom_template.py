@@ -30,6 +30,7 @@ from lib.workshop_context import (
 from validate_environment import DEFAULT_INDEX_NAMES, is_transient_failure, redact_diagnostic
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
+LAB06_OPTIMIZER_SCHEMA = "data/schemas/lab06_optimizer_training.schema.json"
 Runner = Callable[[Sequence[str]], subprocess.CompletedProcess[str]]
 
 
@@ -122,6 +123,7 @@ def verify_local_assets(root: Path) -> dict[str, Any]:
         "data/manifest.json",
         "data/schemas/manifest.schema.json",
         "data/schemas/eval_case.schema.json",
+        LAB06_OPTIMIZER_SCHEMA,
     ):
         require_file(root / name, "local-assets")
     try:
@@ -194,13 +196,13 @@ def plan_initialization(
             )
         )
     datasets = {entry["name"]: entry for entry in manifest["evaluation"]["files"]}
-    required_datasets = {"eval_live_subset_jsonl", "optimizer_live_subset_jsonl"}
+    required_datasets = {"eval_live_subset_jsonl", "lab06_optimizer_training_jsonl"}
     if not required_datasets <= datasets.keys():
         raise BootstrapError(
-            "local-assets: manifest must identify the live evaluation and optimizer subsets."
+            "local-assets: manifest must identify the Lab 5 evaluation and Lab 6 training datasets."
         )
     evaluation_dataset = datasets["eval_live_subset_jsonl"]
-    optimizer_dataset = datasets["optimizer_live_subset_jsonl"]
+    optimizer_dataset = datasets["lab06_optimizer_training_jsonl"]
     stages.extend(
         (
             Stage(
@@ -214,6 +216,10 @@ def plan_initialization(
                     str(data_path(root, evaluation_dataset["path"])),
                     "--optimizer-dataset",
                     str(data_path(root, optimizer_dataset["path"])),
+                    "--optimizer-dataset-name",
+                    "contoso-travel-lab06-training",
+                    "--optimizer-dataset-schema",
+                    str(root / LAB06_OPTIMIZER_SCHEMA),
                     "--schema",
                     str(root / "data" / "schemas" / "eval_case.schema.json"),
                     "--credential",

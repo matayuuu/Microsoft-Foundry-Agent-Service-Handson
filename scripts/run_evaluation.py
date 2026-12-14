@@ -15,8 +15,8 @@ retrieved 2026-08-21):
 2. Uploads it as a Foundry dataset (idempotent: the dataset version is a
     short hash of the file content, so an unchanged file reuses the same
     version instead of creating a new one every run). During custom-template
-    preparation, it also validates and uploads the Agent Optimizer copy whose
-    rows all contain complete ``ground_truth`` reference answers.
+    preparation, it also validates and uploads the separate Lab 6 Agent
+    Optimizer dataset, with ``ground_truth`` reference answers on every row.
 3. Ensures a hand-authored rubric evaluator exists (``beta.evaluators``,
    manual ``create_version`` -- no LLM generation job, so authoring is free
    and deterministic; see build_rubric_definition()).
@@ -125,12 +125,12 @@ _LIMITED_PROCESS_TOOL_NAMES = {"code_interpreter", "web_search"}
 # ---------------------------------------------------------------------------
 
 
-def load_eval_cases(dataset_path: Path, schema: dict[str, Any]) -> list[dict[str, Any]]:
-    """Parse and validate every line of a live_subset/master JSONL file.
+def load_eval_cases(
+    dataset_path: Path, schema: dict[str, Any], *, schema_name: str = "eval_case.schema.json"
+) -> list[dict[str, Any]]:
+    """Parse and validate every line of an evaluation dataset JSONL file.
 
-    Each line is validated against data/schemas/eval_case.schema.json so a
-    malformed row fails fast with a line number and case id, rather than
-    surfacing as a confusing Azure API error later.
+    A malformed row fails before upload with its line number, case ID, and schema name.
     """
     if not dataset_path.exists():
         raise WorkshopContextError(
@@ -155,7 +155,7 @@ def load_eval_cases(dataset_path: Path, schema: dict[str, Any]) -> list[dict[str
                 case_id = case.get("id", "?") if isinstance(case, dict) else "?"
                 raise WorkshopContextError(
                     f"{dataset_path}:{line_no} (id={case_id}): "
-                    f"does not match eval_case.schema.json: {exc.message}"
+                    f"does not match {schema_name}: {exc.message}"
                 ) from exc
             cases.append(case)
     if not cases:
@@ -608,12 +608,18 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         "--optimizer-dataset",
         type=Path,
         default=None,
-        help="Optimizer-compatible copy with a nonempty ground_truth on every row",
+        help="JSONL training dataset to register during --prepare-only",
     )
     parser.add_argument(
         "--optimizer-dataset-name",
         default=DEFAULT_OPTIMIZER_DATASET_NAME,
         help="Foundry optimizer dataset name to upload/reuse",
+    )
+    parser.add_argument(
+        "--optimizer-dataset-schema",
+        type=Path,
+        default=None,
+        help="Schema for an independent optimizer dataset; omit to validate a paired live subset",
     )
     parser.add_argument(
         "--agent-name", default=DEFAULT_AGENT_NAME, help="Prompt agent name to evaluate"
@@ -701,20 +707,31 @@ def main(argv: list[str] | None = None) -> int:
         if not args.prepare_only and not judge_deployment:
             judge_deployment = workshop_output(context, "evaluation_model_deployment_name")
         schema = json.loads(args.schema.read_text(encoding="utf-8"))
-        cases = load_eval_cases(args.dataset, schema)  # fail before touching Azure
+        cases = load_eval_cases(args.dataset, schema, schema_name=args.schema.name)
+        if args.optimizer_dataset_schema and not args.optimizer_dataset:
+            raise WorkshopContextError("--optimizer-dataset-schema requires --optimizer-dataset.")
         if args.optimizer_dataset and not args.prepare_only:
             raise WorkshopContextError(
                 "--optimizer-dataset is supported only together with --prepare-only."
             )
         optimizer_dataset_version = None
         if args.optimizer_dataset:
-            optimizer_cases = load_eval_cases(args.optimizer_dataset, schema)
-            validate_optimizer_dataset(cases, optimizer_cases)
+            if args.optimizer_dataset_schema:
+                optimizer_schema_path = args.optimizer_dataset_schema
+                optimizer_schema = json.loads(optimizer_schema_path.read_text(encoding="utf-8"))
+                load_eval_cases(
+                    args.optimizer_dataset, optimizer_schema, schema_name=optimizer_schema_path.name
+                )
+            else:
+                optimizer_cases = load_eval_cases(
+                    args.optimizer_dataset, schema, schema_name=args.schema.name
+                )
+                validate_optimizer_dataset(cases, optimizer_cases)
             optimizer_dataset_version = dataset_content_version(args.optimizer_dataset)
         if not args.prepare_only:
             validate_process_evaluator_compatibility(cases, builtin_evaluators)
         dataset_version = dataset_content_version(args.dataset)
-    except (WorkshopContextError, OSError, json.JSONDecodeError) as exc:
+    except (WorkshopContextError, OSError, json.JSONDecodeError, jsonschema.SchemaError) as exc:
         print(f"run_evaluation.py: {exc}", file=sys.stderr)
         return 2
 
