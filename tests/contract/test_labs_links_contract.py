@@ -633,13 +633,20 @@ def test_hosted_labs_use_hosted_kernel_and_confirm_management_actions() -> None:
 
 
 def test_model_defaults_match_generated_template() -> None:
-    parameters = json.loads(read(REPO_ROOT / "infra" / "azuredeploy.json"))["parameters"]
+    template = json.loads(read(REPO_ROOT / "infra" / "azuredeploy.json"))
+    parameters = template["parameters"]
     admin = read(ADMIN_GUIDE)
     for model in ("primary", "evaluation", "embedding"):
         name = f"{model}ModelVersion"
         row = next(line for line in admin.splitlines() if f"`{name}`" in line)
         assert f"`{parameters[name]['defaultValue']}`" in row
-    for model, capacity in (("gpt-5.6-luna", 40), ("gpt-5.5", 100), ("text-embedding-3-small", 40)):
+    models = {
+        resource["properties"]["model"]["name"]: resource["sku"]["capacity"]
+        for resource in template["resources"]
+        if resource["type"] == "Microsoft.CognitiveServices/accounts/deployments"
+    }
+    assert set(models) == {"gpt-5.6-luna", "gpt-5.5", "text-embedding-3-small"}
+    for model, capacity in models.items():
         row = next(line for line in admin.splitlines() if f"`{model}`" in line)
         assert f"{capacity}K TPM" in row
     for token in (

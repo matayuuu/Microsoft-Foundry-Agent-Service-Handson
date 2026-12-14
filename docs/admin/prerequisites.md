@@ -22,7 +22,7 @@
 
 | モデル | 必要な利用枠 |
 |---|---:|
-| `gpt-5.6-luna` | 40K TPM |
+| `gpt-5.6-luna` | 100K TPM |
 | `gpt-5.5` | 100K TPM |
 | `embedding` / `text-embedding-3-small` | 40K TPM |
 

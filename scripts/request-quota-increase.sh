@@ -93,7 +93,7 @@ search_usage_json="$(az rest --method get --url \
   --subscription "${SUBSCRIPTION_ID}" -o json)"
 
 declare -A REQUIRED_MODEL_CAPACITY_K=(
-  ["gpt-5.6-luna"]="40"
+  ["gpt-5.6-luna"]="100"
   ["gpt-5.5"]="100"
   ["text-embedding-3-small"]="40"
 )

@@ -155,7 +155,7 @@ resource primaryModel 'Microsoft.CognitiveServices/accounts/deployments@2026-05-
   name: 'gpt-5.6-luna'
   sku: {
     name: 'GlobalStandard'
-    capacity: 40
+    capacity: 100
   }
   properties: {
     model: {

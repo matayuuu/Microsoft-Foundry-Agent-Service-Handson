@@ -515,7 +515,7 @@ def test_three_models_have_fixed_capacities_versions_and_sequential_dependencies
     assert len(models) == 3
     previous = resource(template, PROJECT)
     for model_name, deployment, capacity, parameter in [
-        ("gpt-5.6-luna", "gpt-5.6-luna", 40, "primaryModelVersion"),
+        ("gpt-5.6-luna", "gpt-5.6-luna", 100, "primaryModelVersion"),
         ("gpt-5.5", "gpt-5.5", 100, "evaluationModelVersion"),
         ("text-embedding-3-small", "embedding", 40, "embeddingModelVersion"),
     ]:

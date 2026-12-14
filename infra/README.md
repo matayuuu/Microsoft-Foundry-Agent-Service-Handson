@@ -65,7 +65,7 @@ UPN、スクリプトの ID、Microsoft Graph のサインインユーザー検�
 
 | デプロイ名 | モデル | SKU | 容量（K TPM） |
 |---|---|---|---|
-| `gpt-5.6-luna` | `gpt-5.6-luna` | GlobalStandard | 40 |
+| `gpt-5.6-luna` | `gpt-5.6-luna` | GlobalStandard | 100 |
 | `gpt-5.5` | `gpt-5.5` | GlobalStandard | 100 |
 | `embedding` | `text-embedding-3-small` | GlobalStandard | 40 |
 

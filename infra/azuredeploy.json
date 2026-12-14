@@ -5,7 +5,7 @@
     "_generator": {
       "name": "bicep",
       "version": "0.46.1.21595",
-      "templateHash": "6949988381390616715"
+      "templateHash": "9814801412126410320"
     },
     "description": "Deploy the Foundry workshop into the dedicated resource group already created in Azure Portal."
   },
@@ -186,7 +186,7 @@
       "name": "[format('{0}/{1}', variables('names').foundry, 'gpt-5.6-luna')]",
       "sku": {
         "name": "GlobalStandard",
-        "capacity": 40
+        "capacity": 100
       },
       "properties": {
         "model": {

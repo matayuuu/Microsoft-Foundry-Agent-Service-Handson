@@ -95,7 +95,7 @@ class AzureTokenCredentialAuth(httpx.Auth):
 
 
 class ChatRequestPacer(ChatMiddleware):
-    """Space model calls so the workshop's default 40K TPM deployment can recover."""
+    """Space consecutive model calls to leave headroom for rate limits."""
 
     def __init__(
         self,

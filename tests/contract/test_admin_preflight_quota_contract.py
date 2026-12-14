@@ -10,7 +10,7 @@ report `limit`/`currentValue` in thousands of TPM.
 They assert the behavior this hardening pass requires:
 
 * `--participant-count` defaults to 1 and multiplies each model's
-  per-environment required capacity (gpt-5.6-luna 40K, gpt-5.5 100K,
+  per-environment required capacity (gpt-5.6-luna 100K, gpt-5.5 100K,
   text-embedding-3-small 40K) by the participant count to get the
   AGGREGATE requirement the whole event needs from a single region's quota
   pool -- not just one environment's worth.
@@ -317,8 +317,8 @@ def _report(result: subprocess.CompletedProcess[str]) -> dict:
 def test_defaults_participant_count_to_one_and_reports_it(
     fake_az_bin: Path, tmp_path: Path
 ) -> None:
-    # Headroom of 100K is exactly sufficient for GPT-5.5's 100K single-
-    # environment requirement, but would fail for any count > 1.
+    # Headroom of 100K exactly covers each chat model for one environment,
+    # but would fail for any participant count above one.
     result = _run_admin_preflight(
         fake_az_bin,
         tmp_path,
@@ -343,7 +343,7 @@ def test_defaults_participant_count_to_one_and_reports_it(
         c for c in report["checks"] if c["name"] == f"model-sku:{PRIMARY_MODEL}/eastus2"
     )
     assert gpt41_eastus2["status"] == "pass"
-    assert "40K * 1 participant(s) = 40K" in gpt41_eastus2["detail"]
+    assert "100K * 1 participant(s) = 100K" in gpt41_eastus2["detail"]
     model_checks = [c for c in report["checks"] if c["name"].startswith("model-sku:")]
     assert {c["name"].split(":")[1].split("/")[0] for c in model_checks} == {
         PRIMARY_MODEL,
@@ -406,21 +406,20 @@ def test_preflight_omits_alert_provider_but_keeps_telemetry_providers(
 def test_aggregate_capacity_scales_with_participant_count(
     fake_az_bin: Path, tmp_path: Path
 ) -> None:
-    # Headroom of 90K covers 2 participants' worth of primary (2*40=80) but
-    # not 3 (3*40=120). GPT-5.5 headroom of 250K likewise covers 2*100,
-    # not 3*100 -- proves both requirements scale with participant count.
+    # Each chat model has more than 200K but less than 300K headroom.
+    # Two participants fit; three exceed both model quotas.
     env = {
         "FAKE_MODELS_EASTUS2": _write_json(tmp_path, "models-e.json", FULL_MODELS_FIXTURE),
         "FAKE_USAGE_EASTUS2": _write_json(
             tmp_path,
             "usage-e.json",
-            _usage_fixture_with_headroom(90.0, evaluation_headroom_k=250.0),
+            _usage_fixture_with_headroom(240.0, evaluation_headroom_k=250.0),
         ),
         "FAKE_MODELS_SWEDENCENTRAL": _write_json(tmp_path, "models-s.json", FULL_MODELS_FIXTURE),
         "FAKE_USAGE_SWEDENCENTRAL": _write_json(
             tmp_path,
             "usage-s.json",
-            _usage_fixture_with_headroom(90.0, evaluation_headroom_k=250.0),
+            _usage_fixture_with_headroom(240.0, evaluation_headroom_k=250.0),
         ),
     }
 
@@ -434,7 +433,7 @@ def test_aggregate_capacity_scales_with_participant_count(
         c for c in report_2["checks"] if c["name"] == f"model-sku:{PRIMARY_MODEL}/eastus2"
     )
     assert gpt41_2["status"] == "pass"
-    assert "40K * 2 participant(s) = 80K" in gpt41_2["detail"]
+    assert "100K * 2 participant(s) = 200K" in gpt41_2["detail"]
     evaluation_2 = next(
         c for c in report_2["checks"] if c["name"] == f"model-sku:{EVALUATION_MODEL}/eastus2"
     )
@@ -451,7 +450,7 @@ def test_aggregate_capacity_scales_with_participant_count(
         c for c in report_3["checks"] if c["name"] == f"model-sku:{PRIMARY_MODEL}/eastus2"
     )
     assert gpt41_3["status"] == "warn"
-    assert "40K * 3 participant(s) = 120K" in gpt41_3["detail"]
+    assert "100K * 3 participant(s) = 300K" in gpt41_3["detail"]
     assert "BELOW" in gpt41_3["detail"]
     evaluation_3 = next(
         c for c in report_3["checks"] if c["name"] == f"model-sku:{EVALUATION_MODEL}/eastus2"
