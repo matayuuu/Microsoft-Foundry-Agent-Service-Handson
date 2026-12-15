@@ -49,7 +49,7 @@ Dataset がない旧テンプレート環境では、[Lab 6 のトラブルシ�
 3. **Review** でバージョン、Dataset、評価器と **Cost breakdown (estimated)** を確認し、**Submit** を 1 回押します。
 4. Agent の **Optimize** タブで今回の実行を開き、**Succeeded** になるまで待ちます。
 
-## 4. 同じ 4 問の結果を比べる
+## 4. 最適化前後を比べる
 
 1. **Candidate results > View changes** で指示文の差分を読みます。
 2. **Evaluations** で今回の実行に対応する `agent_optimization_eval_opt_…` を開きます。
