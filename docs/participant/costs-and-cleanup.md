@@ -1,6 +1,6 @@
 # 費用と片付け
 
-[資料一覧](../README.md) / [Lab 9 の操作手順](../../labs/09-observability-cleanup.md)
+[資料一覧](../README.md) / [Lab 10 の操作手順](../../labs/10-observability-cleanup.md)
 
 ## 課金対象
 
@@ -28,5 +28,5 @@
 失敗したデプロイの部分リソースも課金される場合があります。
 他参加者の RG、共有リソース、無関係なローカル環境は対象外です。
 
-画面操作は [Lab 9](../../labs/09-observability-cleanup.md)、初期化の実行基盤の詳細は
+画面操作は [Lab 10](../../labs/10-observability-cleanup.md)、初期化の実行基盤の詳細は
 [インフラ実装ガイド](../../infra/README.md) を参照してください。

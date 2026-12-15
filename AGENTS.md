@@ -48,7 +48,7 @@
   Search データと評価教材を準備・検証して、秘密を含まない ARM の接続情報を返します。
 - GitHub は共通 Skill ZIP、OpenAPI テンプレート、Notebook、Python ソースを保持します。
 - Foundry Portal は Prompt Agent、Foundry IQ、Toolbox、評価、最適化、トレースの操作に使います。
-- Codespaces / ローカル Dev Container は Labs 7〜8 の Notebook と Hosted Agent の操作に使います。
+- Codespaces / ローカル Dev Container は Labs 8〜9 の Notebook と Hosted Agent の操作に使います。
 - 接続情報の正規キーは `.workshop/context.json` の `resource_outputs` です。
 
 ## 環境作成で守る条件
@@ -77,7 +77,7 @@
 - 作成後処理は依存関係とカーネルの準備に限定し、Azure の認証や環境作成を行いません。
 - 本人の Azure CLI サインイン後、`notebooks/00-setup.ipynb` がサブスクリプション ID と RG 名から
   成功したデプロイを読み取り、`.workshop/context.json` を保存します。
-- Labs 7〜8 は **Python (Foundry Hosted Agent)** を使います。
+- Labs 8〜9 は **Python (Foundry Hosted Agent)** を使います。
 - 管理操作は Hosted SDK ではなく、管理用インタープリターを明示的に呼び出します。
 - 共通 OpenAPI はサーバー URL だけを本人の API エンドポイントへ置き換えます。
 

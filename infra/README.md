@@ -4,7 +4,7 @@
 
 `main.bicep` がインフラ定義の正本です。`azuredeploy.json` はコンパイルして生成した
 Portal 用 ARM テンプレートであり、別の実装として管理しません。
-Portal での環境作成にはローカルの CLI は不要です。Labs 7〜8 は共通 Dev Container で実行します。
+Portal での環境作成にはローカルの CLI は不要です。Labs 8〜9 は共通 Dev Container で実行します。
 
 ## デプロイの対象と操作
 
@@ -42,7 +42,7 @@ RG やサブスクリプションスコープのデプロイ・ロール割り�
 | `evaluationModelVersion` | Japan East / GlobalStandard の `gpt-5.5` に対して `2026-04-24`。 |
 | `embeddingModelVersion` | Japan East / GlobalStandard の `text-embedding-3-small` に対して `1`。 |
 | `travelApiImageRef` | `ghcr.io/matayuuu/travel-ops-api@sha256:173f7e954cd284057bf2a2fe10d53efae83547a060ec2ac23172dd5458816dcf`。上書きは公開 GHCR のダイジェスト参照に限定し、タグ、非公開レジストリの秘密情報、代替イメージは使いません。 |
-| `sourceRevision` | `05bd80776c0091ae03d8cfae9312a14b0db00b5f`。上書きは `matayuuu/Microsoft-Foundry-Agent-Service-Handson` で公開済みの小文字 40 桁のコミット SHA に限定し、ブランチ名や別リポジトリは使いません。 |
+| `sourceRevision` | `6ec6c3ad551f7d1a9b3049b18d6be2c8ef00ec27`。上書きは `matayuuu/Microsoft-Foundry-Agent-Service-Handson` で公開済みの小文字 40 桁のコミット SHA に限定し、ブランチ名や別リポジトリは使いません。 |
 | `participantObjectIdOverride` | 既定値は空で、ルートの `deployer().objectId` を参加者とします。管理者・自動処理によるデプロイや再デプロイでは、対象参加者の Entra **User** オブジェクト ID を指定します。 |
 | `bootstrapRunId` | 既定値は `1`。通常の再デプロイでは維持し、初期化を意図的に再実行する場合に変更します。 |
 | `enableBootstrapPolicyExclusion` | 既定値は `true`。組織が `SecurityControl=Ignore` の利用を承認したハンズオン環境向けです。除外を利用しない環境では `false` にします。タグの追加先は初期化用 Deployment Script に限定します。 |
@@ -50,12 +50,16 @@ RG やサブスクリプションスコープのデプロイ・ロール割り�
 モデルの既定値は、2026-09-12 時点で Japan East / GlobalStandard の対象 3 モデルについて
 確認したバージョンを固定したものです。`latest` を動的に解決しません。
 Travel API の公開イメージは `v1.0.4` として公開したダイジェスト、
-ソースは [公開済みの教材リビジョン](https://github.com/matayuuu/Microsoft-Foundry-Agent-Service-Handson/commit/05bd80776c0091ae03d8cfae9312a14b0db00b5f) を使います。
+ソースは [公開済みの教材リビジョン](https://github.com/matayuuu/Microsoft-Foundry-Agent-Service-Handson/commit/6ec6c3ad551f7d1a9b3049b18d6be2c8ef00ec27) を使います。
 
 新しいリリースでは、管理者がモデルの提供状況と利用枠を確認し、互換性のあるソースと公開イメージを先に公開します。
 `main.bicep`、パラメーター例、文書の既定値を同時更新し、後述の方法で ARM を再生成してください。
 ソース SHA は公開済みである必要がありますが、テンプレート自身を含むコミットである必要はありません。
 デプロイ失敗時に、参加者へ値の推測やリージョン・モデルの変更を求めません。
+
+このリビジョンの初期化では、Lab 5 の評価データに加え、Lab 6 の4問を
+`contoso-travel-lab06-training` として登録します。旧最適化用データは新規登録しません。
+旧リビジョンで作成済みの環境では、[Lab 6 の旧テンプレート向け手順](../docs/participant/troubleshooting.md#旧テンプレートで-lab-6-の-dataset-がない場合)を使います。
 
 参加者の ID はルートで一度だけ解決し、すべての参加者向け権限と正規の接続情報へ渡します。
 UPN、スクリプトの ID、Microsoft Graph のサインインユーザー検索から推測しません。

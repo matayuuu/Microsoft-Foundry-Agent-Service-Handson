@@ -20,13 +20,20 @@ Microsoft と Azure の製品名・ロゴの商標は Microsoft に帰属しま�
 | 教材の画像 | 撮影した画面 | 変更 |
 |---|---|---|
 | `lab01-template-succeeded.png` | Azure Portal のデプロイ Overview：Your deployment is complete | 切り抜き、デプロイ・サブスクリプション・RG・時刻・相関情報のマスク、完了表示の強調 |
-| `lab03-knowledge-home.png`、`lab03-knowledge-base.png`、`lab03-knowledge-source.png`、`lab03-save-knowledge-base.png` | 新 Microsoft Foundry：Knowledge の作成入口、保存済みの取得品質とインデックス、2 ソースの状態 | 範囲を切り抜き、作成ボタン、設定値、状態を赤枠で強調 |
-| `lab03-remove-direct-search.png` | 新 Microsoft Foundry：Playground で以前の Agent バージョンを選択し、Azure AI Search のアクションを表示 | メニューを切り抜き、「削除」を強調。撮影中に削除は実行していない |
-| `lab04-toolboxes-tab.png`、`lab04-openapi-form.png`、`lab04-toolbox-included.png` | 新 Microsoft Foundry：Toolbox 作成入口、保存済みの Anonymous OpenAPI 接続、含まれる項目と Tool Search | 範囲を切り抜き、設定を赤枠で強調。OpenAPI スキーマの環境固有の URL は掲載範囲外 |
-| `lab04-connect-toolbox.png`、`lab04-skill-environment.png`、`lab04-batch-approval-setting.png` | 新 Microsoft Foundry：未送信の MCP 接続画面、保存済み Skill 設定、承認後に選ぶ Active バージョン | ダイアログや選択欄を切り抜いて強調。MCP の名前・endpoint は未入力、バージョンの時刻はマスク |
+| `lab02-create-agent-harness-off.png` | ユーザー提供の英語版 New Foundry：Create an agent | Agent name の入力値、未選択の Use the Microsoft Copilot harness、Create agent and open playground を赤枠で強調 |
+| `lab03-knowledge-home.png`、`lab03-knowledge-base.png`、`lab03-save-knowledge-base.png` | 2026 年 12 月 15 日の英語版 New Foundry（ダークモード）：Knowledge の作成入口、取得品質の設定、2 ソースの状態 | 範囲を切り抜き、作成ボタン、設定値、状態を赤枠で強調 |
+| `lab03-knowledge-source.png` | ユーザー提供の英語版 New Foundry（ダークモード）：`travel-rules-source-lab` の検索インデックス設定 | なし |
+| `lab03-remove-direct-search.png` | 2026 年 12 月 15 日の英語版 New Foundry（ダークモード）：Playground の Azure AI Search のアクション | メニューを切り抜き、直接検索ツールだけを外す Remove を赤枠で強調 |
+| `lab04-toolboxes-tab.png`、`lab04-openapi-form.png` | 2026 年 12 月 15 日の英語版 New Foundry（ダークモード）：Toolbox 作成入口、Anonymous OpenAPI のツール設定 | 範囲を切り抜き、操作と設定欄を赤枠で強調。環境固有の URL を含む OpenAPI スキーマは掲載範囲外 |
+| `lab04-create-openapi-connection.png` | ユーザー提供の英語版 New Foundry（ダークモード）：Create OpenAPI connection | 3 つの設定項目を赤枠で強調し、Target URL の値を不透明なマスクで隠す |
+| `lab04-connect-toolbox.png` | 2026 年 12 月 15 日の英語版 New Foundry（ダークモード）：未送信の MCP 接続設定 | ダイアログだけを撮影し、認証欄を赤枠で強調。環境固有の endpoint は未入力 |
+| `lab04-approve-toolbox.png`、`lab04-batch-approval-setting.png` | 2026 年 12 月 15 日の英語版 New Foundry（ダークモード）：見積もりチャットの Approve メニュー、再読み込み後の最新 Active バージョン | メニューを切り抜き、選択項目と Active を赤枠で強調。バージョンの時刻はマスク |
+| `lab04-toolbox-included.png`、`lab04-skill-environment.png` | 旧教材の日本語版 New Foundry：スキルを含む Toolbox と旧 Skill 設定。本編の現行手順には未掲載 | 設定欄を切り抜き、赤枠で強調 |
+| `lab06-target-settings.png`、`lab06-optimizer-criteria.png` | 2026 年 12 月 15 日の英語版 New Foundry（ダークモード）：Optimizer の対象設定、rubric のしきい値 | 設定欄を切り抜き、操作箇所を赤枠で強調。撮影したウィザードでは最適化ジョブを送信していない |
+| `lab06-existing-data.png` | 2026 年 12 月 15 日の英語版 New Foundry（ダークモード）：Lab 1 のカスタムテンプレートが登録した Dataset を Lab 6 のウィザードで選択 | 見出しと対象行の名前・バージョンだけを切り抜き、選択欄を赤枠で強調。作成者、時刻、ほかの行は掲載外 |
+| `lab07-toolbox-set-default.png` | 2026 年 12 月 14 日の日本語版 New Foundry：検証用 Toolbox で v2 を既定値に設定した後のバージョンメニュー | 分離した Playwright セッションでメニューだけを撮影し、バージョンの保存時刻をマスク |
 
-Lab 3・4 は 2026 年 12 月 14 日の日本語版 New Foundry を、日常利用と分けた Playwright セッションで撮影しました。
-撮影のためにリソースを追加、設定を保存、または評価を再実行していません。
+Lab 3・4 の 2026 年 12 月 15 日の画像は、撮影専用の Azure 環境を使い、分離した Playwright セッションで撮影しました。
 
 Lab 1 の画像は、過去のデプロイで実際に撮影したもので、Portal の完了表示を説明するために使います。
 現在の GitHub / Codespaces リビジョンをデプロイ・検証した証拠ではありません。

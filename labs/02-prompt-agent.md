@@ -29,7 +29,7 @@ Lab 1 の custom template / Deployment Scripts / validation が成功したこ�
 `foundryPortalUrl` から自分の Foundry project を開きます。
 以後、同じ `contoso-travel-assistant` を編集して機能を追加します。
 Lab ごとに別の Agent を作る必要はありません。
-Labs 2〜6 ではこの 1 つの Prompt Agent を育てます。Lab 7 / 8 は別の Agent を
+Labs 2〜6 ではこの 1 つの Prompt Agent を育てます。Labs 7〜9 は別の Agent を
 作り直すのではなく、ここから先で準備する remote resources をコードから再利用します。
 
 ## 使用する値
@@ -47,11 +47,13 @@ Lab 1 のデプロイの **Outputs > resourceOutputs** で、
 
 ![Build > Agents から New agent を作成する](../docs/images/lab02-agent-list.png)
 
-4. **Build an agent** を選択します。**Code an agent** は、この Lab では使いません。
+4. **Build an agent** を選択します。
 5. **Agent name** の自動入力された名前を `contoso-travel-assistant` に置き換えます。
 6. **Use the Microsoft Copilot harness** が表示された場合は、チェックを外します。
-7. **Create and open playground** を選択します。新しい作成画面で **Create** と表示される場合は、
+7. **Create agent and open playground** を選択します。**Create** と表示される場合は、
    そちらを選択します。
+
+![Agent name に contoso-travel-assistant を入力し、Use the Microsoft Copilot harness のチェックを外して Create agent and open playground を選択する](../docs/images/lab02-create-agent-harness-off.png)
 
 プロジェクトのホームに **Build an agent > Create an agent** がある場合は、そこからも
 作成画面を開けます。ハーネスの有無は作成時に決まり、バージョンを追加しても切り替えられません。
@@ -72,10 +74,11 @@ Lab 6 の Agent Optimizer はハーネスなしの Prompt Agent が対象です�
 新規 Agent に **Web search** が追加されている場合があります。
 このハンズオンでは用意した規程と API だけを使うため、質問を送る前に外します。
 
-Web search が Agent 名付きの Toolbox の中にあり、**Remove** を選べない場合は、
-その Toolbox の **Actions > Opt out** で、ツールを Agent に直接接続する表示へ切り替えます。
-確認画面にツールが残ることが示されたら **Opt out** を選びます。Toolbox 自体は削除しません。
-この操作の対象は新規 Agent に既定で付く Toolbox です。Lab 4 では別に作る共有 Toolbox に接続します。
+> [!NOTE]
+> Web search が Agent 名付きの Toolbox の中にあり、**Remove** を選べない場合は、
+> その Toolbox の **Actions > Opt out** で、ツールを Agent に直接接続する表示へ切り替えます。
+> 確認画面にツールが残ることが示されたら **Opt out** を選びます。Toolbox 自体は削除しません。
+> この操作の対象は新規 Agent に既定で付く Toolbox です。Lab 4 では別に作る共有 Toolbox に接続します。
 
 1. **Tools** の **Web search** 行の右端にある **Actions for Web search** を開きます。
 2. **Remove** を選択します。
@@ -127,14 +130,14 @@ Search SKU を変更したり、直接検索の手順を別経路に置き換え
 
 ![policy index を選択する](../docs/images/lab03-ai-search-picker.png)
 
-5. Agent に戻ったら **Select a search index** が `contoso-travel-policy` であることを
-  確認します。
-6. Azure AI Search の **Actions > Parameters** が表示される場合は、
-   **Search type = Semantic**、**Retrieved documents = 5** にします。
-   **Edit** でインデックスと説明だけが表示される場合は、検索条件を変更せず、
-   結果を比較するときに検索条件を指定できなかったことを記録します。**Save** で保存します。
+**Save** で Agent を保存します。
 
-![接続した index を確認して保存する](../docs/images/lab03-search-attached.png)
+> [!NOTE]
+> ツールの API で指定を省略した場合の公式既定値は `vector_semantic_hybrid`・上位 5 件です。
+> ただし、2026 年 12 月時点で新しい Foundry Portal にてこの手順を実行したときは、保存された Agent 定義が
+> `query_type = simple`、`top_k = 5` でした。
+
+- 参考 : [Azure AI Search ツールのパラメーターと既定値](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/ai-search#configure-tool-parameters)
 
 ## 6. Direct search と citation を確認する
 
@@ -174,8 +177,6 @@ Search service のトップ URL が開く場合は
 `contoso-travel-approval` に分けてあります。今は前者だけを接続しています。
 回答に値が書かれていても、対応する資料で裏付けられなければ未取得として記録します。
 
-画面の **AI Quality** の数値だけで合否を決めず、この表の 4 項目と根拠を使って
-比較します。
 
 ## 完了チェック
 

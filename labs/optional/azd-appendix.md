@@ -5,7 +5,7 @@
 本編の core は `scripts/deploy_hosted_agent.py` による **source-code remote build** のみで
 完結し、`azd` は一切使いません。この付録は、`azd` の Foundry 拡張機能を使った代替デプロイ
 経路を、**本編とは別の認証と承認済み検証環境が必要になる**ことを明示したうえで説明します。
-本編 [Lab 8](../08-hosted-multi-agent.md) の履修にも、Lab 1 の RG 手動作成 / custom template /
+本編 [Lab 9](../09-hosted-multi-agent.md) の履修にも、Lab 1 の RG 手動作成 / custom template /
 GitHub 共通教材・Codespaces の利用にも不要です。本編の source directory と固定インフラを変更しません。
 
 > [!IMPORTANT]
@@ -79,11 +79,11 @@ agent 用 Microsoft Entra identity の作成・必要な RBAC 割り当てまで
 | デプロイ方式 | source zip + `REMOTE_BUILD`（Foundry がサーバー側でビルド） | ローカルでコンテナビルド → ACR へ push |
 | 追加インフラ | 不要（本編 custom template resources の範囲内） | 別環境の ACR（既存のものを使うか、`azd provision` が新規作成） |
 | 対象読者 | 全参加者（本編必須） | azd に慣れた参加者向けの任意経路 |
-| べき等性・cleanup | `scripts/delete_hosted_agent.py` と Lab 9 の対象 | azd 独自の state・ACR イメージは別途 cleanup が必要（[Advanced Hosted Agent](advanced-hosted-agent.md) §7 参照） |
+| べき等性・cleanup | `scripts/delete_hosted_agent.py` と Lab 10 の対象 | azd 独自の state・ACR イメージは別途 cleanup が必要（[Advanced Hosted Agent](advanced-hosted-agent.md) §7 参照） |
 
 ## 6. この付録を使わない場合
 
-本編の Lab 8 は `azd` を一切使わずに完結します。この付録は完全に任意であり、実施しなくても
+本編の Lab 9 は `azd` を一切使わずに完結します。この付録は完全に任意であり、実施しなくても
 ワークショップの他の部分には影響しません。
 
 ## 公式参照
@@ -96,4 +96,4 @@ agent 用 Microsoft Entra identity の作成・必要な RBAC 割り当てまで
 
 - [選択ラボ index](README.md)
 - [Advanced Hosted Agent](advanced-hosted-agent.md)
-- [本編 Lab 8 — Agent Framework workflow の Hosted Agent 配布](../08-hosted-multi-agent.md)
+- [本編 Lab 9 — Agent Framework workflow の Hosted Agent 配布](../09-hosted-multi-agent.md)

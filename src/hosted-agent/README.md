@@ -1,15 +1,15 @@
 # Contoso Travel Hosted Agent
 
-[開発者向けガイド](../../docs/development/README.md) / [Lab 8](../../labs/08-hosted-multi-agent.md)
+[開発者向けガイド](../../docs/development/README.md) / [Lab 9](../../labs/09-hosted-multi-agent.md)
 
-Lab 8 で使う Microsoft Agent Framework の順次実行ワークフローです。
+Lab 9 で使う Microsoft Agent Framework の順次実行ワークフローです。
 
 ```text
 intake_agent -> policy_agent -> reviewer_agent
 ```
 
 `policy_agent` だけが Foundry IQ で合成規程を検索します。
-Lab 7 の Harness、Toolbox、Skills、Travel Ops API はデプロイするワークフローに含みません。
+Lab 8 の Harness、Toolbox、Skills、Travel Ops API はデプロイするワークフローに含みません。
 実際の予約・申請・承認・精算は行いません。
 
 ## Notebook での実行
@@ -19,7 +19,7 @@ Lab 7 の Harness、Toolbox、Skills、Travel Ops API はデプロイするワ�
 2. コンテナーの Terminal で Azure CLI にサインインし、
    `notebooks/00-setup.ipynb` を **Python (Foundry Workshop)** で実行します。
    subscription ID / RG 名から `.workshop/context.json` が作成されます。
-3. [`notebooks/08-hosted-agent.ipynb`](../../notebooks/08-hosted-agent.ipynb) を
+3. [`notebooks/09-hosted-agent.ipynb`](../../notebooks/09-hosted-agent.ipynb) を
    **Python (Foundry Hosted Agent)** で実行します。設定は `resource_outputs.<key>.value` から読みます。
 
 Notebook・ソースコード・スクリプトは同じリポジトリ内のものを使います。
@@ -34,5 +34,5 @@ Notebook の **DEPLOY** 確認後にソースコード ZIP を生成し、Foundr
 
 成果物を保存し、削除セルの対象を確認して、表示された **Agent 名**を入力してください。
 Hosted Agent / versions の削除後に Codespace を停止・削除し、
-Azure Portal で自分の専用 RG を削除します。詳しくは [Lab 9](../../labs/09-observability-cleanup.md) を参照します。
+Azure Portal で自分の専用 RG を削除します。詳しくは [Lab 10](../../labs/10-observability-cleanup.md) を参照します。
 デプロイ履歴の削除だけではリソースは消えません。

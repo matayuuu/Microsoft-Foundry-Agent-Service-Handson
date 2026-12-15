@@ -36,9 +36,10 @@ CORE_LABS = {
         "04-tools-toolbox.md",
         "05-evaluation.md",
         "06-optimization.md",
-        "07-agent-framework-harness.md",
-        "08-hosted-multi-agent.md",
-        "09-observability-cleanup.md",
+        "07-copilot-harness-skills.md",
+        "08-agent-framework-harness.md",
+        "09-hosted-multi-agent.md",
+        "10-observability-cleanup.md",
     )
 }
 PATH_INSTRUCTIONS = sorted((REPO_ROOT / ".github" / "instructions").rglob("*.instructions.md"))
@@ -425,7 +426,8 @@ def test_agenda_distinguishes_planning_estimates_from_setup_time(name: str) -> N
         int(value)
         for value in re.findall(r"^\|[^|]+\|[^|]+\|\s*(\d+)\s*(?:分|min)\s*\|", text, re.M)
     ]
-    assert len(durations) == 9
+    # The break takes the place of the untimed Lab 1 in the count.
+    assert len(durations) == len(CORE_LABS)
     total_pattern = r"合計(\d+)分" if name == "README.md" else r"total \*\*(\d+) minutes"
     declared_total = re.search(total_pattern, text)
     assert declared_total and int(declared_total.group(1)) == sum(durations)
@@ -441,10 +443,10 @@ def test_agenda_distinguishes_planning_estimates_from_setup_time(name: str) -> N
 def test_readmes_distinguish_local_harness_from_separate_hosted_workflow() -> None:
     japanese = read(REPO_ROOT / "README.md")
     english = read(REPO_ROOT / "README.en.md")
-    assert "Lab 7ではPlain AgentとHarness AgentをDev Container内で実行" in japanese
-    assert "Lab 8では別の順次実行ワークフロー" in japanese
-    assert "Lab 7 runs Plain Agent and Harness Agent inside the Dev Container" in english
-    assert "Lab 8 builds a separate sequential workflow" in english
+    assert "Lab 8ではPlain AgentとHarness AgentをDev Container内で実行" in japanese
+    assert "Lab 9では別の順次実行ワークフロー" in japanese
+    assert "Lab 8 runs Plain Agent and Harness Agent inside the Dev Container" in english
+    assert "Lab 9 builds a separate sequential workflow" in english
 
 
 @pytest.mark.parametrize(
@@ -530,29 +532,55 @@ def test_portal_labs_read_arm_outputs_without_requiring_local_context() -> None:
     assert "../data/eval/lab06-optimizer-training.jsonl" in links(CORE_LABS[6])
 
 
-def test_lab_four_downloads_shared_zip_files_and_replaces_only_the_openapi_server() -> None:
-    lab = read(CORE_LABS[4])
-    targets = links(CORE_LABS[4])
-    for asset in COMMON_ASSETS:
-        assert any(
-            target.startswith(f"https://raw.githubusercontent.com/{REPOSITORY}/")
-            and target.endswith(f"/{asset}")
-            for target in targets
-        )
+def test_shared_openapi_and_skill_downloads_belong_to_different_labs() -> None:
+    toolbox = read(CORE_LABS[4])
+    harness = read(CORE_LABS[7])
+    for asset, lab in zip(COMMON_ASSETS, (7, 7, 4), strict=True):
+        containing = {
+            index
+            for index in (4, 7)
+            if any(
+                target.startswith(f"https://raw.githubusercontent.com/{REPOSITORY}/")
+                and target.endswith(f"/{asset}")
+                for target in links(CORE_LABS[index])
+            )
+        }
+        assert containing == {lab}, asset
         assert (REPO_ROOT / asset).is_file()
     for token in (
         "PC に保存",
-        "SKILL.md",
-        "直下",
         "servers[0].url",
         "travelApiBaseUrl",
         "OpenAPI 3.0+ schema",
         "Project Managed Identity",
-        "Publish",
+        "/versions/1/mcp?api-version=v1",
     ):
-        assert token in lab
+        assert token in toolbox
+    assert "Add skill" not in toolbox
+    assert "SKILL.md" in harness
     for skill in ("travel-estimation", "preapproval-simulation"):
-        assert f"../data/skills/{skill}/SKILL.md" in targets
+        assert f"../data/skills/{skill}/SKILL.md" in links(CORE_LABS[7])
+
+
+def test_lab_seven_checks_skill_loading_on_a_separate_harness_agent() -> None:
+    harness = read(CORE_LABS[7])
+    assert_in_order(
+        harness,
+        (
+            "Set as default",
+            "Use the Microsoft Copilot harness",
+            "Browse toolboxes",
+            "instance_identity.principal_id",
+            "781,000 円",
+        ),
+    )
+    for expected in (
+        "Agent 側の **Add skills** は使いません",
+        "`function_call` の `skill`",
+        "`createTripEstimate`",
+        "応答を取得するだけで、推論を再実行しません",
+    ):
+        assert expected in harness
 
 
 def test_codespaces_guides_browser_creation_login_and_two_input_setup() -> None:
@@ -616,7 +644,7 @@ def test_documented_environment_interfaces_exist() -> None:
 
 
 def test_hosted_labs_use_hosted_kernel_and_confirm_management_actions() -> None:
-    for index in (7, 8):
+    for index in (8, 9):
         text = read(CORE_LABS[index])
         for token in (
             "Codespaces",
@@ -627,9 +655,9 @@ def test_hosted_labs_use_hosted_kernel_and_confirm_management_actions() -> None:
             "resource_outputs.<key>.value",
         ):
             assert token in text
-    lab_eight = read(CORE_LABS[8])
+    hosted = read(CORE_LABS[9])
     for token in ("DEPLOY", "Agent 名", "foundry-workshop", "venv", "3.12", "ソースコード ZIP"):
-        assert token in lab_eight
+        assert token in hosted
 
 
 def test_model_defaults_match_generated_template() -> None:
@@ -661,7 +689,7 @@ def test_model_defaults_match_generated_template() -> None:
 
 
 def test_cleanup_saves_results_before_hosted_codespace_and_rg_deletion() -> None:
-    cleanup = read(CORE_LABS[9])
+    cleanup = read(CORE_LABS[10])
     assert_in_order(
         cleanup,
         (

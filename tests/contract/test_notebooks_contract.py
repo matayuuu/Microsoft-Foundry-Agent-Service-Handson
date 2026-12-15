@@ -24,7 +24,7 @@ NOTEBOOKS = {
             "Python (Foundry Hosted Agent)",
             "resource_outputs",
             "az login --use-device-code",
-            "Labs 7 / 8",
+            "Labs 8 / 9",
             "Codespaces",
             "Dev Container",
             "--subscription",
@@ -45,7 +45,7 @@ NOTEBOOKS = {
             "total_estimate",
         ],
     },
-    "07-agent-framework-harness.ipynb": {
+    "08-agent-framework-harness.ipynb": {
         "kernel": "foundry-hosted-agent",
         "required_text": [
             "AzureCliCredential",
@@ -57,10 +57,10 @@ NOTEBOOKS = {
             "Foundry IQ",
             "Toolbox",
             "todos",
-            "Lab 8",
+            "Lab 9",
         ],
     },
-    "08-hosted-agent.ipynb": {
+    "09-hosted-agent.ipynb": {
         "kernel": "foundry-hosted-agent",
         "required_text": [
             "AzureCliCredential",
@@ -131,7 +131,7 @@ def test_notebooks_use_only_shared_container_and_current_context(filename: str) 
 
 def test_harness_notebook_uses_agent_framework_api_directly() -> None:
     notebook = json.loads(
-        (REPO_ROOT / "notebooks" / "07-agent-framework-harness.ipynb").read_text(encoding="utf-8")
+        (REPO_ROOT / "notebooks" / "08-agent-framework-harness.ipynb").read_text(encoding="utf-8")
     )
     code = "\n".join(
         "".join(cell["source"]) for cell in notebook["cells"] if cell["cell_type"] == "code"
@@ -151,7 +151,7 @@ def test_harness_notebook_uses_agent_framework_api_directly() -> None:
 
 def test_hosted_notebook_uses_agent_framework_api_directly() -> None:
     notebook = json.loads(
-        (REPO_ROOT / "notebooks" / "08-hosted-agent.ipynb").read_text(encoding="utf-8")
+        (REPO_ROOT / "notebooks" / "09-hosted-agent.ipynb").read_text(encoding="utf-8")
     )
     code = "\n".join(
         "".join(cell["source"]) for cell in notebook["cells"] if cell["cell_type"] == "code"
@@ -173,7 +173,7 @@ def test_hosted_notebook_uses_agent_framework_api_directly() -> None:
 
 def test_hosted_notebook_builds_and_tests_before_deployment_guidance() -> None:
     notebook = json.loads(
-        (REPO_ROOT / "notebooks" / "08-hosted-agent.ipynb").read_text(encoding="utf-8")
+        (REPO_ROOT / "notebooks" / "09-hosted-agent.ipynb").read_text(encoding="utf-8")
     )
     cell_ids = [cell["id"] for cell in notebook["cells"]]
     assert len(cell_ids) == len(set(cell_ids))
@@ -250,7 +250,7 @@ def notebook_cell_source(filename: str, cell_id: str) -> str:
 
 
 def hosted_cell_source(cell_id: str) -> str:
-    return notebook_cell_source("08-hosted-agent.ipynb", cell_id)
+    return notebook_cell_source("09-hosted-agent.ipynb", cell_id)
 
 
 def test_hosted_deploy_and_delete_cells_require_explicit_confirmation() -> None:

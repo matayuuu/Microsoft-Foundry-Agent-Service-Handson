@@ -14,7 +14,7 @@ Foundry IQ は質問を分解し、複数の source から必要な根拠を検�
 書かれていても、両方を参照できます。この仕組みを Prompt Agent に接続し、Lab 2 と
 同じ質問を送って、Direct search より**回答の根拠が増えること**を確認します。
 
-ここで作る `contoso-travel-knowledge-lab` は、Lab 7 の plain / Harness Agent と Lab 8 の Hosted
+ここで作る `contoso-travel-knowledge-lab` は、Lab 8 の plain / Harness Agent と Lab 9 の Hosted
 workflow からも参照する共通の remote knowledge base です。
 
 > [!WARNING]
@@ -29,23 +29,21 @@ Agent に接続する前に、**Build > Knowledge** で knowledge base を作成
    `contoso-travel-search` を選択します。先に **Connection** がある画面では、
    そこで `contoso-travel-search` を選んでから作成画面を開きます。
 
-![新ポータルの Foundry IQ で「ナレッジ ベースの作成」を選ぶ](../docs/images/lab03-knowledge-home.png)
+![Foundry IQ で Create a knowledge base を選ぶ](../docs/images/lab03-knowledge-home.png)
 
 3. Lab 1 のデプロイの **Outputs > resourceOutputs** で
    `evaluation_model_deployment_name.value` を確認します。
 4. **Basic configuration** の **Name** に `contoso-travel-knowledge-lab` を入力します。
-   モデルと推論レベルが見当たらない場合は、**取得品質の向上**を展開します。
+モデルと推論レベルが見当たらない場合は、**Improve retrieval** を展開します。
 
    | 項目 | 値 |
    |---|---|
    | Chat completions model | **Deployments** から `evaluation_model_deployment_name.value`（通常 `gpt-5.5`）を選択 |
    | Retrieval reasoning effort | 初期値の **Minimal** から **Medium** に変更 |
-   | Output mode | **Extractive data** |
 
-   ![「取得品質の向上」のモデルに gpt-5.5、取得の推論作業に「中」を設定した例](../docs/images/lab03-knowledge-base.png)
+   ![Chat completions model に gpt-5.5、Retrieval reasoning effort に Medium を設定した例](../docs/images/lab03-knowledge-base.png)
 
-   作成画面に **Extractive data** とだけ表示される場合は、そのまま進みます。
-   **Description** と **Retrieval instructions** は空のままで構いません。
+     **Retrieval instructions** は空のままで構いません。
 
 5. **Knowledge sources (Foundry IQ) > Add sources > Azure AI Search Index** を選択します。
 
@@ -71,18 +69,16 @@ Agent に接続する前に、**Build > Knowledge** で knowledge base を作成
 8. 2 つの source が一覧にあることを確認して、**Save knowledge base** を選択します。
 9. 一覧で `contoso-travel-knowledge-lab` の Status が **Active** になるまで待ちます。
 
-![travel-rules-source-lab と approval-workflow-source-lab の状態が両方「アクティブ」になった例](../docs/images/lab03-save-knowledge-base.png)
+![travel-rules-source-lab と approval-workflow-source-lab が両方 Active になった例](../docs/images/lab03-save-knowledge-base.png)
 
 
 ## 2. Knowledge base を agent に接続する
 
 1. **Build > Agents > contoso-travel-assistant** に戻ります。
 2. 比較条件を揃えるため、**Tools** の **Azure AI Search** で
-   **Actions > Remove** を選び、**Save** します。**Remove** が無効で、Azure AI Search が
-   Lab 2 の Agent 専用 Toolbox に入っている場合は、その Toolbox の **Actions > Opt out** で
-   ツールを直接接続する表示に切り替えてから、Azure AI Search を外します。
+   **Actions > Remove** を選び、**Save** します。
 
-![Azure AI Search のアクションから「削除」を選び、Agent から直接検索の tool だけを外す](../docs/images/lab03-remove-direct-search.png)
+![Azure AI Search の Actions から Remove を選び、Agent から直接検索ツールだけを外す](../docs/images/lab03-remove-direct-search.png)
 
 Search service や index を削除する操作ではありません。接続方法だけを切り替えます。
 

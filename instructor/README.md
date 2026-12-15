@@ -31,7 +31,7 @@ Lab 1を含む実測済みの開催時間として案内しないでください
 - 固定モデル / Search Basic の利用枠と、既定値設定済みテンプレート
 - RG の作成完了後にテンプレートを開き、Subscription / 作成済み RG だけを選ぶ順序
 - Search・評価データの準備と validation の成功、`workshopContext.setup_status = complete`
-- Lab 4 の GitHub Skill ZIP、共通 OpenAPI と本人の `travelApiBaseUrl`
+- Lab 4 の共通 OpenAPI と本人の `travelApiBaseUrl`、Lab 7 の GitHub Skill ZIP と Agent 本人へのロール付与権限
 - Codespaces / Dev Container の準備、本人の Azure CLI サインイン、`00-setup.ipynb` と 2 カーネル
 - 保存 → Hosted Agent versions → Codespace 停止・削除 → 専用 RG の削除確認
 

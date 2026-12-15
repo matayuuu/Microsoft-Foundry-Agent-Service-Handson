@@ -2,10 +2,10 @@
 
 ## この文書の位置づけ
 
-本編 [Lab 8](../08-hosted-multi-agent.md) は、`src/hosted-agent/` の Agent Framework
+本編 [Lab 9](../09-hosted-multi-agent.md) は、`src/hosted-agent/` の Agent Framework
 workflow を **source-code remote build** で Hosted Agent としてデプロイします。これは
 `scripts/deploy_hosted_agent.py` が使う唯一の経路であり、**本編の core はこれからも
-source deploy のままです**。このラボは、Lab 8 のコードとデプロイ結果をベースに、
+source deploy のままです**。このラボは、Lab 9 のコードとデプロイ結果をベースに、
 Hosted Agent の任意（optional）の拡張パターンを扱います。
 追加インフラは本編とは別の承認済み検証環境で扱います。Lab 1 の RG 手動作成、
 custom template、GitHub 共通教材・Codespaces を置き換える setup ではありません。
@@ -87,7 +87,7 @@ ACR connection をスキャンし、候補として提示します。ACR connect
 - コンパイル済みバイナリや、pip 以外の方法で配布されるツールチェーンが必要な場合。
 - 複数言語（Python + Node.js など）を 1 つのコンテナに同居させる場合。
 
-いずれの場合も、まず本編 Lab 8 のようにローカルで `python main.py` を実行し、ローカル環境で
+いずれの場合も、まず本編 Lab 9 のようにローカルで `python main.py` を実行し、ローカル環境で
 必要な依存関係を明確にしてから `Dockerfile` に落とし込むと、リモートビルドの失敗を切り分け
 やすくなります。
 
@@ -132,9 +132,9 @@ MCP の `resources/list` / `resources/read` で公開されます。
 
 Hosted Agent で利用するには、対応する Skill provider が必要です。
 Skill 名・description を提示し、必要なときだけ本文を読み込む progressive disclosure を
-実装します。本編 Lab 7 の Harness factory はこの provider を含みますが、Lab 8 の
+実装します。本編 Lab 8 の Harness factory はこの provider を含みますが、Lab 9 の
 通常 Agent workflow は token 消費を抑えるため Skills を使用しません。
-Skill の読み込みと API 呼び出しは Lab 7 で別々に確認します。
+Skill の読み込みと API 呼び出しは Lab 8 で別々に確認します。
 拡張時は [公式の Agent Framework Toolbox Skills sample](https://github.com/microsoft-foundry/foundry-samples/tree/main/samples/csharp/hosted-agents/agent-framework/foundry-toolbox-mcp-skills)
 と [Skills の仕様](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/skills)を参照し、
 Skill の読み込みと API 呼び出しを別々に確認してください。
@@ -171,6 +171,6 @@ Skill の読み込みと API 呼び出しを別々に確認してください。
 ## 関連リンク
 
 - [選択ラボ index](README.md)
-- [本編 Lab 8 — Agent Framework workflow の Hosted Agent 配布](../08-hosted-multi-agent.md)
+- [本編 Lab 9 — Agent Framework workflow の Hosted Agent 配布](../09-hosted-multi-agent.md)
 - [azd 付録](azd-appendix.md)
 - [A2A・Routines・Publish](a2a-routines-publish.md)

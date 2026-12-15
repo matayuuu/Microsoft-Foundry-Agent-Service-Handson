@@ -202,7 +202,7 @@ connection の完全なリソース ID です。本編の `.workshop/context.jso
   project 内のオブジェクトなので、本編と同様 Foundry portal または SDK
   （`project_client.agents.delete_version(...)`）から削除できます。
 - Fabric ワークスペース側の ontology・data agent・容量そのものは、Fabric 管理者が Fabric
-  portal から個別に削除・凍結してください。Lab 9 は Fabric 側のリソースを
+  portal から個別に削除・凍結してください。Lab 10 は Fabric 側のリソースを
   管理しません。
 
 ## 7. データ境界とコストの再確認

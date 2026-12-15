@@ -52,13 +52,14 @@ Lab 1 のカスタムテンプレートに含まれる Deployment Script が
 `--prepare-only` で呼び出し、次の処理を行います。
 
 1. Lab 5 用の `contoso-travel-eval-live-subset` をアップロード、または既存版を再利用する
-2. 旧来の総合比較用 `contoso-travel-optimizer-live-subset` をアップロード、または既存版を再利用する
+2. Lab 6 専用の 4 問を `contoso-travel-lab06-training` としてアップロード、または既存版を再利用する
 3. `Contoso Travel Rubric` を作成、または定義が一致する既存版を再利用する
 4. 2つの dataset と evaluator の名前・version を bootstrap に返す
 
-`--prepare-only` では Evaluation run 自体は実行しません。Lab 5 で参加者が Portal から実行します。
-Lab 6 専用の 4 問は [Lab 6](../../labs/06-optimization.md) の手順で登録し、
-既存の dataset や rubric を上書きしません。
+`--prepare-only` は登録だけを行い、評価・最適化ジョブは実行しません。Lab 5・6 では参加者が Portal から実行します。
+更新した初期化は旧 `contoso-travel-optimizer-live-subset` を新規登録せず、既存環境の dataset は削除しません。
+旧リビジョンからデプロイした環境で Lab 6 の Dataset がない場合は、
+[旧テンプレート向け手順](troubleshooting.md#旧テンプレートで-lab-6-の-dataset-がない場合)を参照します。
 
 ## 実装
 

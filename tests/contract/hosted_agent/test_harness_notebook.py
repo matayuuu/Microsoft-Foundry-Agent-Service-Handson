@@ -20,7 +20,7 @@ from agent_framework import AgentSession, get_agent_mode
 from scripts.lib import workshop_runtime as runtime
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
-NOTEBOOK_PATH = REPO_ROOT / "notebooks" / "07-agent-framework-harness.ipynb"
+NOTEBOOK_PATH = REPO_ROOT / "notebooks" / "08-agent-framework-harness.ipynb"
 
 
 class _Credential:

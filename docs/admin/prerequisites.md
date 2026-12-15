@@ -105,11 +105,13 @@ RG 全体や共通タグには追加せず、モデル・リージョン・既�
   作成済みの RG を選び、**Create new** は使いません。
 2. Deployment Scripts による初期化を含め、デプロイ全体が **Succeeded** になることを確認します。
 3. `workshopContext.setup_status = complete` と `resourceOutputs` を確認します。
+   Foundry Portal で、Lab 5 の `contoso-travel-eval-live-subset` と
+   Lab 6 の `contoso-travel-lab06-training`（4問）が手動アップロードなしで選べることも確認します。
 4. [Lab 4](../../labs/04-tools-toolbox.md) の GitHub assets を取得し、
   `travelApiBaseUrl` を使って OpenAPI に接続できることを確認します。
 5. [Codespaces](../participant/environments/codespaces.md) と同じ Dev Container をローカルで開き、
   Azure CLI へのサインイン、`00-setup.ipynb`、2 つのカーネル、代表的な Notebook 操作を確認します。
-6. [Lab 9](../../labs/09-observability-cleanup.md) に従い、
+6. [Lab 10](../../labs/10-observability-cleanup.md) に従い、
    **保存 → Hosted Agent / versions 削除 → Codespace 停止・削除 → Delete resource group → 削除確認**
    まで確認します。
 

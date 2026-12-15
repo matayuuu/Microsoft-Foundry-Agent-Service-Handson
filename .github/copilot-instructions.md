@@ -57,7 +57,7 @@ AI向け指示には仕様を複製せず、必要な文書への参照を置き
 実環境の通し検証はAzure Portal、Foundry Portal、Codespaces / VS Code Notebookの
 実画面で行い、開始前に対象・課金・本人認証を確認します。
 参加者に示していない API / REST 操作や手順外の修復で、掲載手順の成功を代替しません。
-受入条件は [講師向けrunbook](../instructor/runbook.md) を正とし、全Lab（1〜9）、
+受入条件は [講師向けrunbook](../instructor/runbook.md) を正とし、全Lab（1〜10）、
 再デプロイ、cleanupを同一revisionで確認します。修正後は最初から通し直します。
 評価・最適化ジョブの実行をデータ登録確認で代替せず、Harnessはplanとexecute、
 Hosted Agentはdeploy後の応答まで確認します。

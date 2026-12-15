@@ -191,7 +191,7 @@ def test_validate_context_matches_tolerates_missing_context_fields() -> None:
 
 
 # ---------------------------------------------------------------------------
-# parse_args (Lab 9 cleanup invocation contract)
+# parse_args (Lab 10 cleanup invocation contract)
 # ---------------------------------------------------------------------------
 
 

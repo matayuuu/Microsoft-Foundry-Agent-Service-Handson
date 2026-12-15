@@ -1,4 +1,4 @@
-"""Execute the Lab 8 normal-agent workflow notebook without Azure calls."""
+"""Execute the Lab 9 normal-agent workflow notebook without Azure calls."""
 
 from __future__ import annotations
 
@@ -31,7 +31,7 @@ from scripts.lib import workshop_runtime as runtime
 from scripts.lib.workshop_context import WorkshopContextError
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
-NOTEBOOK_PATH = REPO_ROOT / "notebooks" / "08-hosted-agent.ipynb"
+NOTEBOOK_PATH = REPO_ROOT / "notebooks" / "09-hosted-agent.ipynb"
 
 
 class _Credential:

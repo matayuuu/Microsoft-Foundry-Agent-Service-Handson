@@ -77,7 +77,7 @@ Azure Portal で準備します。この Lab では CLI や Notebook は使い�
 
 これで Lab 1 は完了です。環境別の教材一式をダウンロードする手順はありません。
 [Lab 4](04-tools-toolbox.md) で共通ファイルを GitHub から取得し、
-[Lab 7](07-agent-framework-harness.md) で Codespaces を準備します。
+[Lab 8](08-agent-framework-harness.md) で Codespaces を準備します。
 
 ## 次の Lab
 

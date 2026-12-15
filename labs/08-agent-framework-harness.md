@@ -1,4 +1,4 @@
-# Lab 7 — Agent Framework で Agent と Harness Agent を作る（45分）
+# Lab 8 — Agent Framework で Agent と Harness Agent を作る（45分）
 
 ## ゴール
 
@@ -8,15 +8,16 @@ Microsoft Agent Framework の Agent でも利用します。
 Notebook で次の 2 つを順に作ります。
 
 1. **通常の Agent**: Lab 3 の Foundry IQ だけを接続し、Agent をコードで作る最小構成を学ぶ
-2. **Harness Agent**: Foundry IQ を残したまま、Lab 4 の Toolbox tools と Skills を追加し、
+2. **Harness Agent**: Foundry IQ を残したまま、Lab 7 でスキルを追加した Toolbox を接続し、
    複雑な依頼を plan / todos / execute に分解して処理する
 
 この Lab では Workshop 独自の Agent factory を使いません。`AzureCliCredential`、
 `FoundryChatClient`、`MCPStreamableHTTPTool`、`Agent`、`FoundryToolbox`、
 `create_harness_agent` を Notebook で直接 import・生成し、各引数の役割を確認します。
 
-Lab 4 で公開した Skills は、この Lab で初めて `load_skill` により本文を読み込みます。
-Toolbox へ登録しただけの状態と、Agent が実際に利用した状態の違いを実行記録で確認します。
+[Lab 7](07-copilot-harness-skills.md) では、Foundry が管理する Microsoft Copilot ハーネスで
+Skill を読み込みました。この Lab では Agent Framework が `load_skill` で本文を取得し、
+Notebook の plan / execute と組み合わせる様子を実行記録で確認します。
 
 > [!WARNING]
 > Agent は Notebook のコンテナー内で実行しますが、モデル、Foundry IQ、
@@ -35,7 +36,7 @@ Toolbox へ登録しただけの状態と、Agent が実際に利用した状態
 
 `create_harness_agent` は decorator、別の Azure resource、multi-agent workflow ではありません。
 複雑な作業を 1 つの Agent 内で管理しやすくした構成です。複数 Agent を明示的につなぐ方法は
-次の Lab 8 で、通常 Agent だけを使って扱います。
+次の Lab 9 で、通常 Agent だけを使って扱います。
 
 ## 1. Codespaces を準備して Notebook を開く
 
@@ -45,7 +46,7 @@ Toolbox へ登録しただけの状態と、Agent が実際に利用した状態
 2. `notebooks/00-setup.ipynb` を **Python (Foundry Workshop)** で実行し、
    subscription ID と RG 名から `.workshop/context.json` を作成します。
 3. VS Code の Explorer で
-   [`notebooks/07-agent-framework-harness.ipynb`](../notebooks/07-agent-framework-harness.ipynb)
+   [`notebooks/08-agent-framework-harness.ipynb`](../notebooks/08-agent-framework-harness.ipynb)
    を開きます。
 4. **Select Kernel > Jupyter Kernel...** で
    **Python (Foundry Hosted Agent)**（`foundry-hosted-agent`、Python 3.13）を選択します。
@@ -82,7 +83,7 @@ Notebook 後半では、同じ Foundry IQ に次を追加します。
 
 ```text
 Foundry IQ
-  + Lab 4 Toolbox
+  + Lab 7 のスキル付き Toolbox
       - tool_search / call_tool
       - Travel Ops OpenAPI
       - Code Interpreter
@@ -153,15 +154,15 @@ session、loop が担当します。
 - 最終回答が社内規程、API 結果、現在の外部情報を出典と取得時点付きで区別している
 - 実際の予約・承認ではないことが明記されている
 
-## Lab 7 を飛ばして Lab 8 を行う場合
+## Lab 8 を飛ばして Lab 9 を行う場合
 
-Lab 8 は、この Notebook の session、todos、memory、出力を引き継ぎません。
-Lab 8 は `intake_agent`、`policy_agent`、`reviewer_agent` という通常 Agent の
+Lab 9 は、この Notebook の session、todos、memory、出力を引き継ぎません。
+Lab 9 は `intake_agent`、`policy_agent`、`reviewer_agent` という通常 Agent の
 sequential workflow です。Lab 3 の Foundry IQ が準備できていれば、経験者は
-Lab 7 の Agent 実行を省略して Lab 8 へ進めます。ただし、この Lab の環境準備
+Lab 8 の Agent 実行を省略して Lab 9 へ進めます。ただし、この Lab の環境準備
 （共通 Dev Container、Azure CLI サインイン、`00-setup.ipynb`）は省略できません。
 
-連続して受講する場合は、この Lab で単一 Agent 内の仕組みを観察してから、Lab 8 で
+連続して受講する場合は、この Lab で単一 Agent 内の仕組みを観察してから、Lab 9 で
 複数の通常 Agent に役割を分ける構成と比較してください。
 
 ## 参考資料
@@ -173,4 +174,4 @@ Lab 7 の Agent 実行を省略して Lab 8 へ進めます。ただし、この
 
 ## 次の Lab
 
-[Lab 8 — 通常 Agent の sequential workflow](08-hosted-multi-agent.md)
+[Lab 9 — 通常 Agent の sequential workflow](09-hosted-multi-agent.md)

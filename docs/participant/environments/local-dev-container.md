@@ -1,4 +1,4 @@
-# ローカルの Dev Container — Labs 7〜8
+# ローカルの Dev Container — Labs 8〜9
 
 Codespaces と**同じ `.devcontainer`、Notebook、カーネル**を使います。
 ホスト OS へ Python / Conda を直接導入する手順は対象外です。
@@ -26,5 +26,5 @@ Codespaces と**同じ `.devcontainer`、Notebook、カーネル**を使いま�
 
 Python 3.12 / 3.13 の venv はコンテナー内・チェックアウト外に作られます。
 ホストの `.venv` や Python の設定を変更する必要はありません。
-終了時は成果物を保存し、[Lab 9](../../../labs/09-observability-cleanup.md) に従います。
+終了時は成果物を保存し、[Lab 10](../../../labs/10-observability-cleanup.md) に従います。
 ローカルの操作対象も、この教材のコンテナーだけにしてください。

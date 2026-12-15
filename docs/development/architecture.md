@@ -61,7 +61,7 @@ CLI / Python による初期化を参加者の PC で実行する構成ではあ
 
 Deployment Scripts は専用 UAMI で固定ソースを取得し、独立した Python 環境を準備します。
 `bootstrap_data.py` が文書の埋め込みを生成し、policy、approval の順に Search データを投入します。
-続いて評価用・最適化用の 2 datasets と共通 rubric を登録します。
+続いて Lab 5 の評価用と Lab 6 の最適化用の 2 datasets、および共通 rubric を登録します。
 `--prepare-only` は登録後に終了するため、評価・最適化ジョブや Agent 作成は実行しません。
 最後の検証対象は接続情報、主要リソース、対象参加者の Foundry User ロール、
 API の health、Search のスキーマと件数です。参加者として全サービスを操作する通し試験ではありません。
@@ -71,18 +71,20 @@ API の health、Search のスキーマと件数です。参加者として全�
 
 ## Lab ごとの実行場所
 
-1 枚目は Prompt Agent の接続を示しています。Lab 7 のローカル実行と Lab 8 の Hosted ワークフローは
+1 枚目は Labs 2〜4 の Prompt Agent の接続を示しています。図の「Toolbox / Skills」のうち、
+Lab 4 で設定するのはツールだけで、Skills を追加するのは Lab 7 です。後続のハーネスや Hosted ワークフローは
 図の対象外ですが、後続 Lab での再利用先として次にまとめます。
 
 | 実行対象 | 実行場所 | 依存先 |
 |---|---|---|
-| Prompt Agent（Labs 3〜6） | Foundry Agent Service | 主モデルと Foundry IQ。Lab 4 で Toolbox を追加します。 |
-| Plain Agent / Harness（Lab 7） | Codespaces またはローカル Dev Container | 両方が主モデルと Foundry IQ を直接呼びます。Harness は Toolbox のツールと Skills も使います。 |
-| Hosted ワークフロー（Lab 8） | ソースコードのリモートビルド後、Foundry Agent Service で実行 | `intake_agent` → `policy_agent` → `reviewer_agent`。全員が主モデルを使い、Foundry IQ を呼ぶのは `policy_agent` だけです。 |
+| Prompt Agent（Labs 3〜6） | Foundry Agent Service | 主モデルと Foundry IQ。Lab 4 でツールだけの Toolbox バージョンに接続します。 |
+| Microsoft Copilot ハーネス付き Prompt Agent（Lab 7） | Foundry Agent Service | 別の Agent を作成し、Skills を含む Toolbox バージョンと Travel Ops API を使います。 |
+| Plain Agent / Harness（Lab 8） | Codespaces またはローカル Dev Container | 両方が主モデルと Foundry IQ を直接呼びます。Harness は Toolbox のツールと Skills も使います。 |
+| Hosted ワークフロー（Lab 9） | ソースコードのリモートビルド後、Foundry Agent Service で実行 | `intake_agent` → `policy_agent` → `reviewer_agent`。全員が主モデルを使い、Foundry IQ を呼ぶのは `policy_agent` だけです。 |
 
-Lab 7 の SDK / MCP はモデル・Foundry IQ・Toolbox を直接呼びます。
+Lab 8 の SDK / MCP はモデル・Foundry IQ・Toolbox を直接呼びます。
 ローカルの Harness が Foundry 内で動いたり、Hosted Agent 経由で検索したりする意味ではありません。
-Lab 8 のワークフローは Toolbox、Skills、Travel Ops API を呼びません。
+Lab 9 のワークフローは Toolbox、Skills、Travel Ops API を呼びません。
 評価と Agent Optimizer は、Foundry IQ の検索計画にも使う `gpt-5.5` の同じデプロイを使います。
 
 Toolbox から合成データ用の Travel Ops API への OpenAPI 接続は、匿名認証の HTTPS です。
@@ -164,15 +166,15 @@ PNG を `docs/images/` に反映します。構成を変えたら、日本語・
 | 評価・最適化ジョブを初期化で実行しない | [`--prepare-only` の早期終了](../../scripts/run_evaluation.py#L724-L771)。 |
 | 初期化後に確認する範囲 | [検証項目](../../scripts/validate_environment.py#L471-L591)。Foundry User の権限付与を確認し、全参加者権限の実操作試験とは区別。 |
 
-テンプレートに固定された `sourceRevision` と作業ツリーの初期化用 5 ファイルも比較しました。
-差分は `run_evaluation.py` の docstring 内の参照先だけで、図示した初期化ロジックは一致しています。
+作業ツリーの初期化は Lab 6 専用の 4 問を登録します。配布テンプレートが参照するデータは
+固定された `sourceRevision` で決まります。旧リビジョンでは別の最適化用 dataset が登録されます。
 図の検査は [構成図の契約テスト](../../tests/contract/test_architecture_diagrams_contract.py) にあり、
 直接 API 接続、IQ の別サービス化、検索経路の同時有効化、参加者による初期化実行、
 初期化中の評価ジョブ実行、検証前の完了出力という 6 つの誤った検体を拒否することも確認します。
 
 今回の図の更新では Azure へのデプロイ・Lab の通し実行は行っていません。
 実行中のデプロイについて Azure の状態照会も行っていないため、成否は未確認です。
-Basic Agent Setup のサービス管理ストレージ、RBAC の全定義、Labs 7〜8 の通信経路は図から省略しています。
+Basic Agent Setup のサービス管理ストレージ、RBAC の全定義、Labs 8〜9 の通信経路は図から省略しています。
 
 | 確認した内容 | Microsoft Learn の一次情報 |
 |---|---|
@@ -195,7 +197,7 @@ Basic Agent Setup のサービス管理ストレージ、RBAC の全定義、Lab
 | Deployment Scripts | Search の 2 インデックスへデータを投入し、評価データと評価基準を準備・検証して、完了した接続情報を返します。 |
 | GitHub | `assets/` の共通 Skill ZIP・OpenAPI、Notebook、スクリプト、Python ソースを保持します。 |
 | Foundry Portal | Prompt Agent、Foundry IQ、Toolbox、評価、最適化、トレースの操作に使います。 |
-| Codespaces / ローカル Dev Container | Labs 7〜8 の共通 Notebook 環境です。本人の Azure CLI サインインと Hosted Agent の作成・削除を行います。 |
+| Codespaces / ローカル Dev Container | Labs 8〜9 の共通 Notebook 環境です。本人の Azure CLI サインインと Hosted Agent の作成・削除を行います。 |
 
 Portal 用テンプレートは `infra/main.bicep` から生成します。
 初期化処理が準備するのはデータです。学習用エージェント、ナレッジベース、Toolbox は参加者が演習で作ります。
@@ -239,7 +241,7 @@ Azure が別途作る既定アラートの扱いは、[管理者向けの説明]
 - Dev Container の作成後処理は、チェックアウトの外に Python 3.12 の管理用仮想環境と
   Python 3.13 の Hosted 用仮想環境を分けて準備します。Azure の認証や環境作成は行いません。
   Notebook 実行前に本人が Azure CLI へサインインします。GitHub / Portal の認証とは別です。
-- 初期設定には **Python (Foundry Workshop)**、Labs 7〜8 には
+- 初期設定には **Python (Foundry Workshop)**、Labs 8〜9 には
   **Python (Foundry Hosted Agent)** を使います。デプロイ・削除セルは明示的に管理用仮想環境を呼び、確認入力を要求します。
 
 共通 Skill ZIP と Hosted API に渡すソースコード ZIP は用途が異なり、両方を使います。
@@ -249,4 +251,4 @@ Azure が別途作る既定アラートの扱いは、[管理者向けの説明]
 
 成果物の保存・エクスポート、Hosted Agent の全バージョンの削除、Codespace の停止・削除の順に進みます。
 続けて Azure Portal の **Delete resource group** で本人の専用 RG を削除し、削除完了を確認します。
-デプロイ履歴を消すだけではリソースは削除されません。[Lab 9](../../labs/09-observability-cleanup.md) に従ってください。
+デプロイ履歴を消すだけではリソースは削除されません。[Lab 10](../../labs/10-observability-cleanup.md) に従ってください。

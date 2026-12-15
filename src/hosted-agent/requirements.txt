@@ -8,7 +8,7 @@
 #
 # The Hosted workflow creates intake/policy/reviewer normal agents and connects
 # only policy_agent to Foundry IQ. The same source folder also supports the
-# Lab 7 Harness exercise, so the core, Foundry, hosting, orchestration, HTTP,
+# Lab 8 Harness exercise, so the core, Foundry, hosting, orchestration, HTTP,
 # and identity packages remain direct runtime dependencies.
 #
 # IMPORTANT: agent-framework-foundry==1.11.0 constrains azure-ai-projects to
@@ -17,7 +17,7 @@
 # (create_version_from_code/HostedAgentDefinition/CodeConfiguration). Do not
 # try to satisfy both from one virtual environment -- install this file's
 # pins into their own isolated venv (see README.md's "Two Python
-# environments" and labs/08-hosted-multi-agent.md) rather than the repo
+# environments" and labs/09-hosted-multi-agent.md) rather than the repo
 # root's .venv, which intentionally keeps the newer azure-ai-projects for
 # the deploy/delete scripts instead.
 agent-framework-core==1.16.0

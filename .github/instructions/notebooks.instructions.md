@@ -7,7 +7,7 @@ applyTo: "notebooks/*.ipynb"
 
 - [共通開発コンテナー](../../.devcontainer/README.md) と
   [Hosted Agent の README](../../src/hosted-agent/README.md) を先に確認します。
-  Labs 7〜8 は **Python (Foundry Hosted Agent)** を使い、
+  Labs 8〜9 は **Python (Foundry Hosted Agent)** を使い、
   管理操作には管理用インタープリターを明示します。
 - 接続情報は既存の `.workshop/context.json` と `scripts/lib/` の処理を使います。
   サブスクリプション、RG、エンドポイントをセルに固定しません。

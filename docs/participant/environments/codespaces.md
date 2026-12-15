@@ -1,4 +1,4 @@
-# GitHub Codespaces — Labs 7〜8 の準備
+# GitHub Codespaces — Labs 8〜9 の準備
 
 ブラウザーで実施する標準手順です。PC への Docker・Python のインストールは不要です。
 [Lab 1](../../../labs/01-setup.md) の初期化を完了し、Codespaces を利用できる GitHub アカウントを用意します。
@@ -50,12 +50,12 @@ Dev Container の post-create が、チェックアウト外の `~/.venvs/` に�
 | 用途 | カーネル表示名 | カーネル名 / Python |
 |---|---|---|
 | 初回設定・管理用 | **Python (Foundry Workshop)** | `foundry-workshop` / 3.12 |
-| Labs 7〜8 | **Python (Foundry Hosted Agent)** | `foundry-hosted-agent` / 3.13 |
+| Labs 8〜9 | **Python (Foundry Hosted Agent)** | `foundry-hosted-agent` / 3.13 |
 
 依存関係を混在させず、各 Notebook 指定のカーネルを使います。post-create は Azure に認証・デプロイしません。
 VS Code の Notebook を使うため、Jupyter サーバーや公開ポートの追加は不要です。
 出力が **Output is truncated** で省略された場合は、その出力の **scrollable element** を選びます。
 確認のために実行セルを再送しないでください。
 
-[Lab 7](../../../labs/07-agent-framework-harness.md) へ進みます。
-終了時は [Lab 9](../../../labs/09-observability-cleanup.md) の順に保存・削除してください。
+[Lab 8](../../../labs/08-agent-framework-harness.md) へ進みます。
+終了時は [Lab 10](../../../labs/10-observability-cleanup.md) の順に保存・削除してください。

@@ -5,7 +5,7 @@
     "_generator": {
       "name": "bicep",
       "version": "0.46.1.21595",
-      "templateHash": "9814801412126410320"
+      "templateHash": "8155127485480358724"
     },
     "description": "Deploy the Foundry workshop into the dedicated resource group already created in Azure Portal."
   },
@@ -58,7 +58,7 @@
     },
     "sourceRevision": {
       "type": "string",
-      "defaultValue": "05bd80776c0091ae03d8cfae9312a14b0db00b5f",
+      "defaultValue": "6ec6c3ad551f7d1a9b3049b18d6be2c8ef00ec27",
       "minLength": 40,
       "maxLength": 40,
       "metadata": {

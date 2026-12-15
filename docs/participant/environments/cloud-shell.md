@@ -3,7 +3,7 @@
 このページの旧手順は現行構成では使用しません。Cloud ShellとJupyterLabを使った
 旧構成の履歴資料です。環境作成は [環境準備ガイド](custom-template.md) から
 [Lab 1](../../../labs/01-setup.md) へ進んでください。
-Labs 7〜8は [Codespaces](codespaces.md) または
+Labs 8〜9は [Codespaces](codespaces.md) または
 [ローカルDev Container](local-dev-container.md) で実行します。
 
 旧本文は経緯を確認するために保持しています。本文中のコマンド、画面説明、リンクは

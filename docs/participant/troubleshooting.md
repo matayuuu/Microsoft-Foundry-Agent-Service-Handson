@@ -16,20 +16,38 @@
 | Notebook で認証エラー | コンテナーの Terminal で Azure CLI にサインインしたか確認。Portal のログインだけでは使えません |
 | 初回設定で対象が見つからない・曖昧になる | subscription ID / RG 名と **Succeeded** の deployment を確認。複数候補は管理者へ相談し、推測で選びません |
 | 接続先の不一致で初回設定が止まる | 既存の `.workshop/context.json` と今回の対象を確認。別環境の設定を上書きして続けません |
-| RG を削除できない | [Lab 9](../../labs/09-observability-cleanup.md) の順序と **Activity log** を確認。ロックなどは管理者へ相談 |
+| RG を削除できない | [Lab 10](../../labs/10-observability-cleanup.md) の順序と **Activity log** を確認。ロックなどは管理者へ相談 |
 
-## Lab 4 のファイル
+## Lab 4 の Toolbox
 
-Skill は [Lab 4 の GitHub リンク](../../labs/04-tools-toolbox.md)から PC に保存した ZIP を
-アップロードします。直下に `SKILL.md` がある ZIP を使い、Markdown 単体は選びません。
 `travel-ops.openapi.json` は `servers[0].url` を **Outputs > travelApiBaseUrl** に置換してから、
 JSON 全体を **OpenAPI 3.0+ schema** に貼り付けます。
 404 や HTML が表示される場合は、リンク先と保存したファイルを管理者へ確認します。
 
+| 症状 | 対処 |
+|---|---|
+| **Code Interpreter** または **Web Search** が **Included** にない | **Add > Add tool > Configured** で、不足しているツールを選びます。Code Interpreter は **Upload files** でファイルを選ばず **Attach**、Web Search は既定の **Search the web with Bing Search** のまま **Add** を押します。 |
+| Toolbox の **Actions** に **Configure** がない | 検証した画面では正常です。Toolbox の **Edit** は名前・説明などの設定で、自動承認は [Lab 4 の Playground 手順](../../labs/04-tools-toolbox.md#6-playground-で-toolbox-の自動承認を設定する) で行います。 |
+| **Always approve all tools** を選んだ後、同じチャットで `call_tool` の承認が出る | そのチャットは承認前の Agent バージョンで始まっています。承認を繰り返さず、再読み込みして **Version** で最新の **Active** を確認し、**New chat** で見積もってください。 |
+| 新しいチャットでも承認が出る、または **Always approve all tools** が表示されない | `contoso-travel-toolbox-mcp` の承認設定が入った **Active** バージョンか確認します。確認できなければ Lab 5 へ進まず講師に相談します。 |
+| 承認カードの操作が見積もりと違う | 承認せず、Toolbox の接続と質問を確認します。別の接続や一般業務のツールに **Always approve all tools** を適用しません。 |
+| **Microsoft Entra** または **Project Managed Identity** が表示されない | 接続を作らず、Lab 1 の初期化と RBAC を講師に確認します。API キーや手動取得の bearer token で代用しません。 |
+| 回答下部に **Traces** がない | **Build > Agents > contoso-travel-assistant > Traces** を開き、送信時刻が一致する会話を選びます。子スパンまで表示されない場合は、ツールの実行を確認できなかったことを記録します。 |
+
+## Lab 7 の Skill と Toolbox
+
+Skill は [Lab 7 の GitHub リンク](../../labs/07-copilot-harness-skills.md)から PC に保存した ZIP を
+アップロードします。直下に `SKILL.md` がある ZIP を使い、Markdown 単体は選びません。
+
+Toolbox の呼び出しが **403 (Forbidden)** の場合は、[Lab 7 の権限設定](../../instructor/runbook.md#lab-7-の権限設定)を確認します。
+この Lab で作成した Agent の固有 ID に、対象プロジェクトの **Foundry User** が割り当てられているか、
+割り当てから十分に時間が経っているかを確認してください。反映待ちの間は再送せず、
+解消しない場合は、権限範囲を広げたり API キーで代用したりせず講師に相談します。
+
 ## 引用リンク
 
-Lab 2 は Azure AI Search の **Actions > Parameters** で **Search type = Semantic**、
-**Retrieved documents = 5** を確認します。回答の金額だけでなく、適用条件と根拠資料も照合します。
+Lab 2 では Azure AI Search の検索条件は指定しません。
+回答の金額だけでなく、適用条件と根拠資料も照合します。
 検索結果の URL が Search 自体を開く場合は、`source_url` を管理者に確認してもらいます。
 Foundry IQ の `mcp://searchindex/...` は内部の引用 ID です。
 Web ページとして開くのではなく、**Traces** の文書 ID と教材の規程を照合します。
@@ -46,19 +64,30 @@ Portal の回答に `cite` の内部記号がそのまま残る場合は、引�
 
 | 症状 | 対処 |
 |---|---|
-| 最適化ウィザードを開けない | **Playground > Optimize > Choose a goal > Improve quality** を使います。**Optimize** タブの **Create optimization run** からも開けます。対象は Microsoft Copilot ハーネスを使わない Prompt Agent です。 |
-| ウィザードに **Upload dataset** がない | **Data > Datasets > Create dataset > Upload dataset** で、`contoso-travel-lab06-training` として先に登録します。**Dataset purpose** は **Evaluation** です。 |
-| Dataset に似た名前が並ぶ | 今回登録した `contoso-travel-lab06-training` のバージョンを選びます。Lab 5 の `contoso-travel-eval-live-subset` や旧教材用の `contoso-travel-optimizer-live-subset` は使いません。 |
+| 最適化ウィザードを開けない | Microsoft Copilot ハーネスなしの Prompt Agent で、**Playground > Chat > Optimize > Choose a goal > Improve quality** を使います。 |
+| **Select at least one comparison model** が表示され、**Next** を押せない | **Choose targets** で **Model** のチェックを外し、**Instruction** だけを選びます。候補数を増やす必要はありません。 |
+| `contoso-travel-lab06-training` がない | 古いテンプレートでは事前登録されません。下の手順で 4 問の JSONL をアップロードします。 |
+| Dataset に似た名前が並ぶ | `contoso-travel-lab06-training` を選び、プレビューで 4 行を確認します。Lab 5 の `contoso-travel-eval-live-subset` や旧教材用の `contoso-travel-optimizer-live-subset` は使いません。 |
 | 最適化が **Failed** で候補が出ない | エラーと設定を記録し、baseline を維持します。候補がなければ、同点や悪化とは判定しません。 |
 | 評価グループが分からない | **Evaluations** で `agent_optimization_eval_opt_…` を探します。たとえば実行 ID が `opt_abcd…` なら `agent_optimization_eval_opt_abcd` です。 |
 | 候補の指示に規程値や想定回答が書き込まれている | スコアが上がっても採用しません。入力不足を無視する指示や、実際に予約・承認したと装う指示も同様です。 |
 
-### 候補の Score details が 1 問だけ
+### 旧テンプレートで Lab 6 の Dataset がない場合
+
+1. [lab06-optimizer-training.jsonl](../../data/eval/lab06-optimizer-training.jsonl) を PC に保存します。
+2. ウィザードの **Data > Select dataset and criteria > Upload dataset** で **Upload new dataset** を開きます。
+3. **New dataset name** に `contoso-travel-lab06-training` を入力します。**Choose file** で保存した JSONL を選び、**Upload** を押します。
+4. Dataset が選択され、**Dataset preview** に 4 行表示されたことを確認して **Next** を押します。
+
+ウィザードに **Upload dataset** がない場合は、**Data > Datasets > Create dataset > Upload dataset** で先に登録します。
+**Dataset purpose** は **Evaluation** を選びます。
+
+### 候補の Score details に 4 問が表示されない
 
 **Score details** から開いた `candidate_1` だけで、候補の採点件数は判断できません。
 同じ評価グループ内で、**Target が `candidate_1` と同じ `minibatch_…`** を開きます。
-確認した実行では、候補の `minibatch_2` が 3 問、`candidate_1` が残りの 1 問を採点しており、
-両方の点数が総合点に反映されていました。baseline と同じ版の `minibatch` は、候補の結果に含めません。
+採点が分かれ、同じ `query` が複数行に出ることがあります。baseline と同じ版の
+`minibatch` は、候補の結果に含めません。重複行を別の質問として数えず、採点が同点かも確認します。
 
 各 Run の **query** と採点結果を照合します。**Raw JSON** で入力を確認する場合は、
 `data_source.source.content` の `query` と `ground_truth` を見ます。

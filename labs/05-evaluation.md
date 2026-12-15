@@ -23,7 +23,7 @@ Lab 4 の MCP 自動承認設定まで保存した、本編の `contoso-travel-a
    開いて **Create** を選択できます。
 
 3. **Target** は **Agent** にし、右側で `contoso-travel-assistant` の行を選択します。
-   Hosted Agent や Model を選ばないでください。
+
 4. **Version** の選択欄で、Lab 4 までの変更を保存した最新の version を **1 つだけ**
    選びます。
 
@@ -32,8 +32,7 @@ Lab 4 の MCP 自動承認設定まで保存した、本編の `contoso-travel-a
 5. 対象 Agent と version を確認して **Next** を押します。
 
 6. **Scope** は **Individual turns** にして **Next** を押します。
-   この直後に **Frequency** が表示された場合は **One time** を選びます。
-   表示されない場合は **Criteria** の次に選択します。定期実行は作りません。
+
 
 ## 2. 合成 dataset を選択する
 
@@ -83,13 +82,10 @@ Lab 4 の MCP 自動承認設定まで保存した、本編の `contoso-travel-a
 
 ## 5. Criteria を選択する
 
-1. 初期選択の評価器から **TaskAdherence** と **TaskCompletion** だけを残します。
-   不要なチップの **×** で外せます。**Quality** と **Safety** の評価器は、
-   それぞれの **Remove all** でまとめて外して構いません。
-   カタログのチェックボックスで選ぶ画面では、**Output quality** などの初期選択を外し、
-   個別の **Task adherence（タスク遵守）** と **Task completion（タスク完了）** を選びます。
+1. **Task adherence**（タスク遵守）と **Task completion**（タスク完了）を選択し、
+   ほかの初期選択は外します。未選択の場合は **Search evaluators** で探します。
 2. Lab 1 で登録した、このハンズオン専用の custom evaluator
-   **[Contoso Travel Rubric](../docs/participant/contoso-travel-rubric.md)** を追加します。
+   [**Contoso Travel Rubric**](../docs/participant/contoso-travel-rubric.md) を追加します。
    カタログに表示されない場合は **Custom > Rubric** で絞ります。
 3. 最終的に、次の **3 つ**が選択されていることを確認します。
    **Review selected (3)** が表示される画面では、そこから選択内容を確認できます。

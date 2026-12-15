@@ -2,7 +2,7 @@
 """scripts/deploy_hosted_agent.py
 
 Deploys the Microsoft Agent Framework Hosted Agent in ``src/hosted-agent/`` to
-the workshop's Microsoft Foundry project, used in labs/08-hosted-multi-agent.md.
+the workshop's Microsoft Foundry project, used in labs/09-hosted-multi-agent.md.
 
 What this does, per docs/development/architecture.md (Azure Portal owns control-plane
 resources; Python SDK wrappers own Foundry data-plane objects) and the current

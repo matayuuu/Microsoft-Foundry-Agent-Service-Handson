@@ -254,7 +254,7 @@ def build_harness_travel_agent(
     file_memory_store: Any | None = None,
     default_options: dict[str, Any] | None = None,
 ) -> Agent[Any]:
-    """Build the Lab 7 Harness Agent."""
+    """Build the Lab 8 Harness Agent."""
     skills_provider = toolbox.as_skills_provider(
         disable_load_skill_approval=True,
         disable_read_skill_resource_approval=True,

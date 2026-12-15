@@ -1,4 +1,4 @@
-# Lab 8 — 通常 Agent の sequential workflow を Hosted Agent にする（30分）
+# Lab 9 — 通常 Agent の sequential workflow を Hosted Agent にする（30分）
 
 ## ゴール
 
@@ -20,7 +20,7 @@ intake_agent -> policy_agent -> reviewer_agent
 | `policy_agent` | 社内規程を検索し、文書 ID と出典を整理する | model + Foundry IQ |
 | `reviewer_agent` | 元の依頼と根拠を照合し、最終回答に整える | model |
 
-Lab 7 の Harness Agent は独立した演習です。この workflow には入れず、
+Lab 8 の Harness Agent は独立した演習です。この workflow には入れず、
 通常 Agent の役割分担、引き継ぎ、Hosted deployment を確認します。
 
 > [!WARNING]
@@ -29,10 +29,10 @@ Lab 7 の Harness Agent は独立した演習です。この workflow には入�
 
 ## 1. Notebook で通常 Agent と workflow を確認する
 
-Lab 1 の初期化と、Lab 7 の共通環境・`notebooks/00-setup.ipynb` を完了してから始めます。
+Lab 1 の初期化と、Lab 8 の共通環境・`notebooks/00-setup.ipynb` を完了してから始めます。
 
 1. Codespaces またはローカル Dev Container の VS Code で
-   [`notebooks/08-hosted-agent.ipynb`](../notebooks/08-hosted-agent.ipynb) を開きます。
+   [`notebooks/09-hosted-agent.ipynb`](../notebooks/09-hosted-agent.ipynb) を開きます。
 2. **Select Kernel > Jupyter Kernel... > Python (Foundry Hosted Agent)** を選択します。
    `foundry-hosted-agent` venv（Python 3.13）を使います。
 3. 説明を読み、上から 1 cell ずつ実行します。エラーの cell を飛ばしません。
@@ -74,8 +74,8 @@ Notebook だけ `intermediate_output_from="all_other"` を使い、intake と po
 - Toolbox、Skill、`tool_search`、`call_tool`、Travel Ops API は実行されていない
 - 実際の予約・承認・精算を行っていないと明記されている
 
-Lab 7 の session、todo、memory、出力は引き継ぎません。Lab 3 の Foundry IQ が準備済みなら、
-Lab 7 の Agent 実行を省略していても Lab 8 を開始できます。
+Lab 8 の session、todo、memory、出力は引き継ぎません。Lab 3 の Foundry IQ が準備済みなら、
+Lab 8 の Agent 実行を省略していても Lab 9 を開始できます。
 共通 Dev Container、Azure CLI サインイン、`00-setup.ipynb` の準備は必須です。
 
 ## 2. Hosted Agent を deploy する
@@ -136,8 +136,8 @@ deploy 直後の最初の呼び出しだけ Search の `403` になった場合�
 Trace の比較と成果物の保存後、同じ Notebook の削除セルで対象を確認し、
 表示された **Agent 名**（`contoso-travel-hosted-planner`）を確認欄に入力します。
 削除も管理用 `foundry-workshop` venv で実行されます。Hosted Agent と全 versions の削除を確認してから、
-Codespace、専用 RG の順に片付けます。具体的な操作は [Lab 9](09-observability-cleanup.md) に従ってください。
+Codespace、専用 RG の順に片付けます。具体的な操作は [Lab 10](10-observability-cleanup.md) に従ってください。
 
 ## 次の Lab
 
-[Lab 9 — Trace の比較と cleanup](09-observability-cleanup.md)
+[Lab 10 — Trace の比較と cleanup](10-observability-cleanup.md)

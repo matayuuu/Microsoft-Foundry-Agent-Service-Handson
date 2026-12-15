@@ -5,7 +5,7 @@ Deletes the Hosted Agent and all versions created by
 ``scripts/deploy_hosted_agent.py`` before the participant deletes the
 dedicated resource group in Azure Portal.
 
-Lab 9 invokes this script as
+Lab 10 invokes this script as
 
     python3 delete_hosted_agent.py --subscription "<id>" --resource-group "<rg>"
 
@@ -19,7 +19,7 @@ against a stale or wrong ``.workshop/`` directory.
 
 Idempotency: if the agent does not exist, this exits 0 and reports
 ``action: "not_found"``. A repeated cleanup or a workshop that never reached
-Lab 8 must not fail. Any other
+Lab 9 must not fail. Any other
 error (auth, network, permission) is a real failure and is surfaced with a
 non-zero exit and a message on stderr, never silently swallowed. If the project
 endpoint is unreachable after its account was deleted, account absence must

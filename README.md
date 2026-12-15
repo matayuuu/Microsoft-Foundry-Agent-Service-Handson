@@ -2,8 +2,8 @@
 
 # Microsoft Foundry Agent Service Hands-on
 
-架空の Contoso 社の出張・経費アシスタントを作る、9 つの演習です。
-検索、ツール、評価、最適化から Hosted Agent までを体験します。
+架空の Contoso 社の出張・経費アシスタントを作る、全 10 回の演習です。
+検索、ツール、評価、最適化から、Skills を使うハーネスと Hosted Agent までを体験します。
 
 [**Lab 1 から始める**](labs/01-setup.md) ·
 [参加条件](docs/participant/prerequisites.md) ·
@@ -24,12 +24,14 @@
    Foundry IQ や Toolbox を追加して機能を強化します。さらに、評価と最適化を通じて、
    エージェントの精度を継続的に改善するサイクルを学びます。
    Lab 6 の Agent Optimizer は Microsoft Copilot ハーネスに未対応のため、
-   本編の Prompt Agent ではハーネスを使いません。
-3. **Labs 7〜8**：[GitHub Codespaces](docs/participant/environments/codespaces.md) または
+   Labs 2〜6 で育てる Prompt Agent にハーネスは付けません。
+3. **Lab 7**：Toolbox に Skills を追加し、Microsoft Copilot ハーネス付きの別の Prompt Agent
+   で、Skill の読み込みと見積もり API の実行を確認します。
+4. **Labs 8〜9**：[GitHub Codespaces](docs/participant/environments/codespaces.md) または
    [ローカルの Dev Container](docs/participant/environments/local-dev-container.md) で、Agent Framework を使ってエージェントをコードから作ります。
-   Lab 7ではPlain AgentとHarness AgentをDev Container内で実行し、動作を比較します。
-   Lab 8では別の順次実行ワークフローを構築し、Hosted Agent としてデプロイします。
-4. **Lab 9**：Prompt Agent と Hosted Agent のトレースを比較し、処理の流れや性能の違いを確認します。
+   Lab 8ではPlain AgentとHarness AgentをDev Container内で実行し、動作を比較します。
+   Lab 9では別の順次実行ワークフローを構築し、Hosted Agent としてデプロイします。
+5. **Lab 10**：Prompt Agent と Hosted Agent のトレースを比較し、処理の流れや性能の違いを確認します。
    最後に成果物を保存し、Hosted Agent と利用した開発環境を片付けてから、専用 RG を削除します。
 
 Notebook・Python コードはリポジトリに揃っています。フォルダーの手動アップロードは不要です。
@@ -43,16 +45,17 @@ Codespaces のブラウザー経路では、PC への Docker・Python のイン�
 | [Lab 2](labs/02-prompt-agent.md) | Prompt Agent と Azure AI Search | 20分 |
 | [Lab 3](labs/03-rag-foundry-iq.md) | Foundry IQ | 25分 |
 | — | 休憩 | 10分 |
-| [Lab 4](labs/04-tools-toolbox.md) | Toolbox、OpenAPI、Skills、Tool Search | 30分 |
+| [Lab 4](labs/04-tools-toolbox.md) | Toolbox、OpenAPI、Tool Search | 30分 |
 | [Lab 5](labs/05-evaluation.md) | エージェントの評価 | 15分 |
 | [Lab 6](labs/06-optimization.md) | Agent Optimizer | 20分 |
-| [Lab 7](labs/07-agent-framework-harness.md) | Codespaces の準備、Agent Framework、Harness Agent | 50分 |
-| [Lab 8](labs/08-hosted-multi-agent.md) | Hosted Agent のワークフロー | 30分 |
-| [Lab 9](labs/09-observability-cleanup.md) | トレースの比較と片付け | 20分 |
+| [Lab 7](labs/07-copilot-harness-skills.md) | Microsoft Copilot ハーネスと Toolbox の Skills | 20分 |
+| [Lab 8](labs/08-agent-framework-harness.md) | Codespaces の準備、Agent Framework、Harness Agent | 50分 |
+| [Lab 9](labs/09-hosted-multi-agent.md) | Hosted Agent のワークフロー | 30分 |
+| [Lab 10](labs/10-observability-cleanup.md) | トレースの比較と片付け | 20分 |
 
 ## 開催時間と事前準備
 
-表の目安は **Lab 1を除き、休憩込みで合計220分（3時間40分）** です。
+表の目安は **Lab 1を除き、休憩込みで合計240分（4時間）** です。
 表の時間は進行計画に使う目安です。実測済みの開催時間としては扱いません。
 Lab 1の時間はここでは未計測として扱い、環境作成の時間をこの合計へ含めていません。
 評価・最適化・デプロイの待機やトラブル対応により、実際の終了時刻は変わります。
@@ -76,4 +79,4 @@ Lab 2へ進む前に、Lab 1の初期化成功まで確認します。
 > [!IMPORTANT]
 > 合成データだけを使い、認証情報・トークンを共有・保存しないでください。
 > Azure と Codespaces の利用には料金が発生する場合があります。
-> 終了時は Lab 9 に従い、**自分の専用 RG だけ**を削除して、削除完了を確認します。
+> 終了時は Lab 10 に従い、**自分の専用 RG だけ**を削除して、削除完了を確認します。

@@ -9,7 +9,7 @@
 |---|---|
 | [参加条件](participant/prerequisites.md) | 必要なアカウント、権限、環境の確認 |
 | [環境準備](participant/environments/custom-template.md) | 専用 RG の作成とテンプレートの利用 |
-| [Codespaces](participant/environments/codespaces.md) | Labs 7〜8 のブラウザー実行環境 |
+| [Codespaces](participant/environments/codespaces.md) | Labs 8〜9 のブラウザー実行環境 |
 | [ローカル Dev Container](participant/environments/local-dev-container.md) | VS Code / Docker で使う同じ実行環境 |
 | [評価基準](participant/contoso-travel-rubric.md) | 出張・経費アシスタントの回答を評価する観点 |
 | [困ったとき](participant/troubleshooting.md) | 演習中の確認と復旧 |

@@ -41,7 +41,7 @@ Application Insights の作成時には、Azure が Failure Anomalies アラー�
 `Failure-Anomalies-Alert-Rule-Deployment-*` だけが `MissingSubscriptionRegistration` で失敗し、
 `Microsoft.AlertsManagement` の未登録を示した場合は、ハンズオン本体とは分けて確認します。
 本体の deployment が **Succeeded**、`workshopContext.setup_status = complete`、
-さらに Lab 9 で使うトレースが記録・閲覧できることを確認してください。
+さらに Lab 10 で使うトレースが記録・閲覧できることを確認してください。
 
 この演習のために provider を追加登録したり、アラートを再作成したりする必要はありません。
 すでに作成済みのアラートや登録済み provider は、この変更では無効化・削除・登録解除しません。
@@ -69,7 +69,7 @@ API key、手動 token の注入、認証情報の共有で代替しません。
 
 ## 削除に失敗した場合
 
-[Lab 9](../../labs/09-observability-cleanup.md) の順に、保存、Hosted Agent versions の削除、
+[Lab 10](../../labs/10-observability-cleanup.md) の順に、保存、Hosted Agent versions の削除、
 Codespace の停止・削除を確認してから、Azure Portal で本人の専用 RG を削除します。
 削除中は再送せず、失敗時は **Activity log**、lock、deny assignment を確認します。
 **Resource groups** 一覧から消えたことまで確認し、deployment history の削除だけで完了にしません。
